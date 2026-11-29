@@ -1,7 +1,7 @@
 {
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/csvqrbbmbbh8nqz498rj6s6naa6dv81v-acer-wmi-battery-x86_64-unknown-linux-gnu-7.3.6-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/kqqz01vs5gv8fn3dhps4z1blzqa38ifi-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
-  "linuxPackages_cachyos.bcachefs" = "/nix/store/x47iapb124mx2fzvbhir4h2capy24gk9-bcachefs-x86_64-unknown-linux-gnu-7.3.6-1.39.7";
+  "linuxPackages_cachyos.bcachefs" = "/nix/store/91ibvcmas4yjc2p4m6bi5s6fn4412628-bcachefs-x86_64-unknown-linux-gnu-7.3.6-1.39.7";
   "linuxPackages_cachyos.bcc" = "/nix/store/nga2r80qc84513zzf0vapsaz8a7pwbr7-bcc-0.37.0-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.bpftrace" = "/nix/store/w5jjp7l11zr2ykc8biarzva6lva826q5-bpftrace-x86_64-unknown-linux-gnu-0.27.1";
   "linuxPackages_cachyos.chipsec" = "/nix/store/dr5ggimdgjk4w2fpm4dl06ljn3w14clf-chipsec-1.13.20-x86_64-unknown-linux-gnu";
@@ -15,7 +15,6 @@
   "linuxPackages_cachyos.evdi" = "/nix/store/hwmjb1c8y1fvsmi27bzd87bz4zdk3f35-evdi-x86_64-unknown-linux-gnu-1.15.1";
   "linuxPackages_cachyos.hyperv-daemons" = "/nix/store/rnsraxczlmy692gn7pifraykcawzikhv-hyperv-daemons-x86_64-unknown-linux-gnu-7.3.6-bin";
   "linuxPackages_cachyos.linux-gpib" = "/nix/store/ss22rsc1b0jfq7bl0wigx9s5wbfszg66-linux-gpib-kernel-x86_64-unknown-linux-gnu-4.3.7";
-  "linuxPackages_cachyos.mbp2018-bridge-drv" = "/nix/store/hssznh9788agm13frb3s5zjr8z58nzx5-mbp2018-bridge-drv-x86_64-unknown-linux-gnu-2020-01-31";
   "linuxPackages_cachyos.mm-tools" = "/nix/store/hz1ghvbl41w9pxki87z71mvc09jh9z67-mm-tools-x86_64-unknown-linux-gnu-6.18.65";
   "linuxPackages_cachyos.mwprocapture" = "/nix/store/2dk3qcdgkycqc8nl0kb6k6dpnmbgblbn-mwprocapture-x86_64-unknown-linux-gnu-1.3.4458-7.3.6";
   "linuxPackages_cachyos.netatop" = "/nix/store/n2q4b4r9q69m09vysca328vy64a5b5bb-netatop-7.3.6-3.2.2-x86_64-unknown-linux-gnu";
@@ -48,7 +47,6 @@
   "linuxPackages_cachyos-gcc.acer-wmi-battery" = "/nix/store/cd2wmwbjlqcpwaz8q062nwm88rdx4x74-acer-wmi-battery-7.3.6-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos-gcc.chipsec" = "/nix/store/xsnci1njpmispnhb5jbbyivxfv41xzc2-chipsec-1.13.20";
   "linuxPackages_cachyos-gcc.ecapture" = "/nix/store/yxkwrlimghbvmfhz7dqgii1y8q7l4k1f-ecapture-1.5.2";
-  "linuxPackages_cachyos-gcc.mbp2018-bridge-drv" = "/nix/store/8ffpnxqgjamggidsckwkg4pd96rik20p-mbp2018-bridge-drv-2020-01-31";
   "linuxPackages_cachyos-gcc.nvidia_x11_beta_open" = "/nix/store/h7qz4fi36igv9wpkbjp6hcfr5ms84zj5-nvidia-open-595.45.04-7.3.6";
   "linuxPackages_cachyos-gcc.rtl8821cu" = "/nix/store/a4x302083n9v8nqcqnhfhgnj959526cg-rtl8821cu-7.3.6-unstable-2025-12-15";
   "linuxPackages_cachyos-gcc.system76-acpi" = "/nix/store/9ixnncfw210qyz9njkg3yxb8q5qhxi14-system76-acpi-module-1.0.2-7.3.6";
