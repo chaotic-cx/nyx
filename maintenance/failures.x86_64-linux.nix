@@ -10,10 +10,9 @@
   "linuxPackages_cachyos.dpdk" = "/nix/store/vylhzx9vw47hll85l7zxf1viv5bjziim-dpdk-x86_64-unknown-linux-gnu-26.07";
   "linuxPackages_cachyos.ecapture" = "/nix/store/k9ldp6938zyi4cc39x8fp5262n5jgs8v-ecapture-x86_64-unknown-linux-gnu-1.5.2";
   "linuxPackages_cachyos.efa" = "/nix/store/bj6rgspfpa1lv605n1sc24sj7hjicaix-efa-3.4.1-7.3.6-x86_64-unknown-linux-gnu";
-  "linuxPackages_cachyos.ena" = "/nix/store/krgvxzq42jmnb95hrf37ylknycw0nasg-ena-2.17.4-7.3.6-x86_64-unknown-linux-gnu";
+  "linuxPackages_cachyos.ena" = "/nix/store/lsf0dsfjn9q22iyc5ib3ly72864xlzgx-ena-2.17.4-7.3.6-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.ethercat" = "/nix/store/3fnwxpb0dmxkf9jwl56r0hpbaah3ivib-ethercat-x86_64-unknown-linux-gnu-7.3.6-1.6.13";
   "linuxPackages_cachyos.evdi" = "/nix/store/hwmjb1c8y1fvsmi27bzd87bz4zdk3f35-evdi-x86_64-unknown-linux-gnu-1.15.1";
-  "linuxPackages_cachyos.hailo8" = "/nix/store/knfn9h7qbsmi01a0psj70q4crq5nkbf2-hailo8-x86_64-unknown-linux-gnu-4.24.0";
   "linuxPackages_cachyos.hyperv-daemons" = "/nix/store/rnsraxczlmy692gn7pifraykcawzikhv-hyperv-daemons-x86_64-unknown-linux-gnu-7.3.6-bin";
   "linuxPackages_cachyos.linux-gpib" = "/nix/store/ss22rsc1b0jfq7bl0wigx9s5wbfszg66-linux-gpib-kernel-x86_64-unknown-linux-gnu-4.3.7";
   "linuxPackages_cachyos.mbp2018-bridge-drv" = "/nix/store/hssznh9788agm13frb3s5zjr8z58nzx5-mbp2018-bridge-drv-x86_64-unknown-linux-gnu-2020-01-31";
