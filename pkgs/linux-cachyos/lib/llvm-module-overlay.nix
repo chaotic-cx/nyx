@@ -81,7 +81,7 @@ with prevModules;
   virtualbox =
     multiOverride virtualbox
       {
-        inherit (final) virtualbox;
+        inherit (final) virtualboxHardened;
       }
       (prevAttrs: {
         makeFlags = prevAttrs.makeFlags ++ kernel.commonMakeFlags;
