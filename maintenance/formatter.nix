@@ -8,17 +8,33 @@
   ...
 }:
 let
+  attributeLines = map (builtins.match "([^ ]+\\.nix)[[:space:]]+(-?linguist-generated)[[:space:]]*") (
+    lib.splitString "\n" (builtins.readFile ../.gitattributes)
+  );
+
+  patternsWith =
+    attr: map lib.head (lib.filter (match: match != null && lib.last match == attr) attributeLines);
+
+  expandGlob =
+    pattern:
+    let
+      dir = dirOf pattern;
+      regex = lib.replaceStrings [ "." "*" ] [ "\\." "[^/]*" ] (baseNameOf pattern);
+    in
+    map (name: "${dir}/${name}") (
+      lib.filter (name: builtins.match regex name != null) (
+        lib.attrNames (builtins.readDir (../. + "/${dir}"))
+      )
+    );
+
+  generatedNix = lib.subtractLists (lib.concatMap expandGlob (patternsWith "-linguist-generated")) (
+    lib.concatMap expandGlob (patternsWith "linguist-generated")
+  );
+
   nixFormatter = nixfmt-tree.override {
     settings = {
       tree-root-file = ".git/index";
-      excludes = [
-        "maintenance/failures.aarch64-darwin.nix"
-        "maintenance/failures.aarch64-linux.nix"
-        "maintenance/failures.x86_64-linux.nix"
-        "pkgs/ghostty-git/deps.nix"
-        "pkgs/qhostty-git/deps.nix"
-        "pkgs/river-git/build.zig.zon.nix"
-      ];
+      excludes = generatedNix;
       formatter.nixfmt = {
         command = "nixfmt";
         includes = [ "*.nix" ];

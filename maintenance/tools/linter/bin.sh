@@ -2,7 +2,22 @@
 set -euo pipefail
 
 # Generated files skipped by deadnix and the short-lambda check.
-GENERATED_NIX=("pkgs/ghostty-git/deps.nix" "pkgs/qhostty-git/deps.nix" "pkgs/river-git/build.zig.zon.nix")
+_gitattributes_nix() {
+  awk -v attr="$1" '$1 ~ /\.nix$/ && $2 == attr { print $1 }' .gitattributes
+}
+shopt -s nullglob
+
+_HAND_MAINTAINED=()
+for _f in $(_gitattributes_nix -linguist-generated); do
+  _HAND_MAINTAINED+=("$_f")
+done
+
+GENERATED_NIX=()
+for _f in $(_gitattributes_nix linguist-generated); do
+  [[ " ${_HAND_MAINTAINED[*]} " == *" $_f "* ]] || GENERATED_NIX+=("$_f")
+done
+
+shopt -u nullglob
 
 treefmt --ci
 statix check .

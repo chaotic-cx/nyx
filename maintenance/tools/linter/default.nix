@@ -3,6 +3,7 @@
   deadnix,
   findutils,
   formatter,
+  gawk,
   html-tidy,
   ripgrep,
   statix,
@@ -28,6 +29,7 @@ let
 
   path = lib.makeBinPath [
     findutils
+    gawk
     html-tidy
     ripgrep
     formatter.passthru.nixFormatter

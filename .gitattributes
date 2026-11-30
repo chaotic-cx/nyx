@@ -3,9 +3,10 @@ maintenance/failures.*.nix linguist-generated
 maintenance/flat-packages-cache.nix linguist-generated
 pkgs/ghostty-git/deps.nix linguist-generated
 pkgs/helix-git/languages*.json linguist-generated
-pkgs/linux-cachyos/config-vars/cachyos-*.json linguist-generated
 pkgs/linux-cachyos/config-nix/cachyos-*.nix linguist-generated
+pkgs/linux-cachyos/config-vars/cachyos-*.json linguist-generated
 pkgs/mesa-git/wraps.json linguist-generated
+pkgs/qhostty-git/deps.nix linguist-generated
 pkgs/river-git/build.zig.zon.nix linguist-generated
 
 # The znver4 configuration is maintained by hand.
