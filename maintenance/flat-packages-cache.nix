@@ -185,6 +185,8 @@ legacyPackages: {
 
   x86_64-linux."pwvucontrol_git" = legacyPackages.x86_64-linux.pwvucontrol_git;
 
+  x86_64-linux."qhostty_git" = legacyPackages.x86_64-linux.qhostty_git;
+
   x86_64-linux."qtile-extras_git" = legacyPackages.x86_64-linux.qtile-extras_git;
 
   x86_64-linux."qtile-module_git" = legacyPackages.x86_64-linux.qtile-module_git;

@@ -428,6 +428,8 @@ in
 
   pwvucontrol_git = callOverride ../pkgs/pwvucontrol-git { };
 
+  qhostty_git = callOverride ../pkgs/qhostty-git { };
+
   qtile_git = with final; python311Packages.toPythonApplication qtile-module_git;
   qtile-module_git = callOverride ../pkgs/qtile-git { };
   qtile-extras_git = callOverride ../pkgs/qtile-extras-git { };
