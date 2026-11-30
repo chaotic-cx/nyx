@@ -1,21 +1,21 @@
 {
-  "version": "13.14.0",
+  "version": "13.14.1",
   "sources": {
     "aarch64-linux": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.0/firedragon-v13.14.0.linux-arm64.tar.xz",
-      "sha256": "1lgs54v03fng369h20pwq3bsiylc63za4rib0awbvabprf3ah2pw"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.1/firedragon-v13.14.1.linux-arm64.tar.xz",
+      "sha256": "1dhr41li12ji8r0bq6ys0v1d5vhn8rrvvmmfph684f3iybbysml4"
     },
     "x86_64-linux": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.0/firedragon-v13.14.0.linux-x64.tar.xz",
-      "sha256": "01k5v1g2qz5v2ps2nizc0lhh4n7yiyigz1znbyy539xkzm8w5hhr"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.1/firedragon-v13.14.1.linux-x64.tar.xz",
+      "sha256": "0qjn2sisg6w22r11xk5xh7w4vmsq7fps347bvjd5c3g392frvi41"
     },
     "aarch64-darwin": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.0/firedragon-v13.14.0.darwin-arm64.dmg",
-      "sha256": "18bn4v6jsyxcacx7as1asp7qbk3d5a1258c9a442fxbsv7ak53z5"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.1/firedragon-v13.14.1.darwin-arm64.dmg",
+      "sha256": "1wz0lj08qn2nyckj2l7sz802zd1m82jhdbwgpsvh1v474rcq1bpm"
     },
     "x86_64-darwin": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.0/firedragon-v13.14.0.darwin-x64.dmg",
-      "sha256": "1zpy49b2kxsyk6bpa9cz9rbabwq5qxa7gz9adfsc65y3xfc0vw13"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.14.1/firedragon-v13.14.1.darwin-x64.dmg",
+      "sha256": "000dkcvpxg146qwa2hb508rvd3v1m2y81bgv73012f7krrz43kk9"
     }
   }
 }
