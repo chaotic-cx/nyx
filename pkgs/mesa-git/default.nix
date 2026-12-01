@@ -35,33 +35,6 @@ gitOverride (current: {
           with final;
           {
             libdrm = libdrm_git;
-            # "all" includes earthqaic_experimental, whose qshim build needs a
-            # LLVM + Hexagon cross-toolchain Nix doesn't provide for mesa.
-            galliumDrivers = [
-              "r300"
-              "r600"
-              "radeonsi"
-              "crocus"
-              "v3d"
-              "vc4"
-              "freedreno"
-              "etnaviv"
-              "i915"
-              "nouveau"
-              "svga"
-              "tegra"
-              "virgl"
-              "lima"
-              "panfrost"
-              "llvmpipe"
-              "softpipe"
-              "iris"
-              "zink"
-              "d3d12"
-              "asahi"
-              "rocket"
-              "ethosu"
-            ];
           }
       )
     else
