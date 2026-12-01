@@ -35,9 +35,33 @@ gitOverride (current: {
           with final;
           {
             libdrm = libdrm_git;
-            galliumDrivers =
-              # "rocket" is broken for 32bit
-              [ "all" ];
+            # "all" includes earthqaic_experimental, whose qshim build needs a
+            # LLVM + Hexagon cross-toolchain Nix doesn't provide for mesa.
+            galliumDrivers = [
+              "r300"
+              "r600"
+              "radeonsi"
+              "crocus"
+              "v3d"
+              "vc4"
+              "freedreno"
+              "etnaviv"
+              "i915"
+              "nouveau"
+              "svga"
+              "tegra"
+              "virgl"
+              "lima"
+              "panfrost"
+              "llvmpipe"
+              "softpipe"
+              "iris"
+              "zink"
+              "d3d12"
+              "asahi"
+              "rocket"
+              "ethosu"
+            ];
           }
       )
     else
@@ -56,6 +80,12 @@ gitOverride (current: {
 
   # Matching the drvName length to use with replaceRuntime
   version = builtins.substring 0 (builtins.stringLength prev.mesa.version) current.rev;
+
+  # Keep MESON_PACKAGE_CACHE_DIR in sync with new subprojects/*.wrap.
+  withExtraUpdateCommands = final.writeShellScript "update-mesa-wraps" ''
+    ${final.python3}/bin/python3 "$_NYX_DIR/$_PKG_DIR/update-wraps.py" "$_LATEST_PATH"
+    git add "$_PKG_DIR/wraps.json"
+  '';
 
   postOverride = prevAttrs: {
     # Filter out unsupported vulkan-layers and use current valid choices

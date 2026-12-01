@@ -4,10 +4,10 @@ import base64
 import binascii
 import configparser
 import json
-from operator import itemgetter
 import pathlib
 import sys
 import urllib.parse
+from operator import itemgetter
 
 
 def to_sri(hash: str):
@@ -32,16 +32,20 @@ def main(dir: str):
 
         parsed = urllib.parse.urlparse(url)
         path = parsed.path.split("/")
-        version = path[5]
+        # Index from the end: crates.io wraps use both 5- and 7-segment URLs,
+        # all ending in /PNAME/VERSION/download.
+        version = path[-2]
 
         hash = to_sri(parser.get("wrap-file", "source_hash"))
 
-        result.append({
-            "pname": path[4],
-            "wname": name,
-            "version": version,
-            "hash": hash,
-        })
+        result.append(
+            {
+                "pname": path[-3],
+                "wname": name,
+                "version": version,
+                "hash": hash,
+            }
+        )
 
     sorted_result = sorted(result, key=itemgetter("wname"))
 
@@ -51,5 +55,5 @@ def main(dir: str):
         _ = fd.write("\n")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main(*sys.argv[1:])
