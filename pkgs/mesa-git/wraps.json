@@ -12,6 +12,12 @@
     "hash": "sha256-uvHeQzl2FYi8Bhnjy8ASDuWC67dLU7Tvv3kRe9LaQP0="
   },
   {
+    "pname": "elf",
+    "wname": "elf-0.8-rs",
+    "version": "0.8.0",
+    "hash": "sha256-Vd2IiiE/xX6Ver8qowXuPooo2+BWh6JR8ztjfNRrAHA="
+  },
+  {
     "pname": "equivalent",
     "wname": "equivalent-1-rs",
     "version": "1.0.1",
@@ -22,6 +28,12 @@
     "wname": "errno-0.3-rs",
     "version": "0.3.12",
     "hash": "sha256-zqFO+TVeO+qwY3A6qdqxWv0l8GZ8NBMQweUnS7HQ2hg="
+  },
+  {
+    "pname": "flatbuffers",
+    "wname": "flatbuffers-25-rs",
+    "version": "25.2.10",
+    "hash": "sha256-EEU5jBv9iRaLX9Px/BH25ws09vZjAMh9RNPehJRjq/E="
   },
   {
     "pname": "hashbrown",
@@ -42,10 +54,22 @@
     "hash": "sha256-Uv8sD+m8bLaxSgWSwv9Pqc64PuqduXmwSHzQVJRqK48="
   },
   {
+    "pname": "llvm-sys",
+    "wname": "llvm-sys-201-rs",
+    "version": "201.0.1",
+    "hash": "sha256-m7lH6LeSVMoQ1JbQeYqboSh9z2jlCpKwFv7BzEW+9Ec="
+  },
+  {
     "pname": "log",
     "wname": "log-0.4-rs",
     "version": "0.4.27",
     "hash": "sha256-E9wt81HjICeDof4NRDdfcpX/tASSZ7DzAYNG3BIqHZQ="
+  },
+  {
+    "pname": "mach2",
+    "wname": "mach2-0.7-rs",
+    "version": "0.7.0",
+    "hash": "sha256-sNKOKT8rjJ0rLRwBk708HL3A0s85aIjcARYvfPnWw/M="
   },
   {
     "pname": "once_cell",
