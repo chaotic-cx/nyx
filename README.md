@@ -255,13 +255,13 @@ We do this automatically, so we can gracefully update the cache's address and ke
 
 <p>On x86_64 NixOS with the Nyx overlay, select the upstream signed kernel with:</p>
 
-```nix
+<pre lang="nix"><code class="language-nix">
 boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
-```
+</code></pre>
 
 <p>Use the standard NixOS options for the available signed add-ons. The NVIDIA examples assume the NVIDIA video driver is enabled.</p>
 
-```nix
+<pre lang="nix"><code class="language-nix">
 # Realtek r8125
 boot.extraModulePackages = [ config.boot.kernelPackages.r8125 ];
 
@@ -273,7 +273,7 @@ boot.zfs.package = config.boot.kernelPackages.zfsUserspace;
 hardware.nvidia.branch = "stable";
 hardware.nvidia.open = true;
 # For signed NVIDIA 580xx modules, select "legacy_580" and set open to false.
-```
+</code></pre>
 
 <p>The kernel enforces module signatures. Its config and headers support out-of-tree builds through <code>linuxPackagesFor</code>, and locally built modules still need a signature this kernel trusts. EAC Linux v2 also requires a trusted bootloader, Secure Boot, measured boot, and the required command line. Setting <code>boot.kernelPackages</code> installs the kernel and makes the signed modules available. <a href="https://wiki.cachyos.org/configuration/easy_anti_cheat/">CachyOS EAC boot requirements</a></p>
 
@@ -281,9 +281,9 @@ hardware.nvidia.open = true;
 
 <p>On x86_64 UEFI systems, enable the Nyx EAC module to install the signed systemd-boot loader and add an EAC specialisation. The option is available through Nyx's default NixOS module or <code>chaotic.nixosModules.cachyos-eac</code> with the Nyx overlay.</p>
 
-```nix
+<pre lang="nix"><code class="language-nix">
 chaotic.cachyos-eac.enable = true;
-```
+</code></pre>
 
 <p>Set EAC-specific add-ons under <code>specialisation.eac.configuration</code>. If your base configuration explicitly selects a kernel, set <code>specialisation.eac.configuration.boot.kernelPackages</code> to <code>pkgs.linuxPackages_cachyos-eac-bin</code> or another compatible signed kernel package set. The module checks the selected kernel's required config options.</p>
 
@@ -291,7 +291,7 @@ chaotic.cachyos-eac.enable = true;
 
 <p>For a manually configured EAC specialisation and a separate firmware entry with stock systemd, use this installer hook and register <code>\EFI\cachyos-eac\systemd-bootx64.efi</code> as a firmware boot option. After starting that option, choose the EAC specialisation from the menu.</p>
 
-```nix
+<pre lang="nix"><code class="language-nix">
 { config, lib, pkgs, ... }:
 {
   boot.loader.systemd-boot.extraInstallCommands = ''
@@ -299,7 +299,7 @@ chaotic.cachyos-eac.enable = true;
       ${lib.escapeShellArg config.boot.loader.efi.efiSysMountPoint}/EFI/cachyos-eac/systemd-bootx64.efi
   '';
 }
-```
+</code></pre>
 
 <p>Not all the variants have kernel modules pre-compiled. We would love to, but don't have enough resources.</p>
 
