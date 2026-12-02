@@ -279,11 +279,13 @@ hardware.nvidia.open = true;
 
 <h4>Signed systemd-boot for EAC</h4>
 
-<p>On x86_64 UEFI systems, enable the Nyx EAC module to install the signed systemd-boot loader and add an EAC specialisation. The option is available through Nyx's default NixOS module or <code>chaotic.nixosModules.cachyos-eac</code> with the Nyx overlay.</p>
+<p>On x86_64 UEFI systems, enable the Nyx EAC module to install the signed systemd-boot loader and add an EAC specialisation with the Easy Anti-Cheat v2 service. The option is available through Nyx's default NixOS module or <code>chaotic.nixosModules.cachyos-eac</code> with the Nyx overlay.</p>
 
 <pre lang="nix"><code class="language-nix">
 chaotic.cachyos-eac.enable = true;
 </code></pre>
+
+<p>The service defaults to the value of <code>chaotic.cachyos-eac.enable</code>. Set <code>chaotic.cachyos-eac.service.enable = false</code> to use the signed boot setup without the service.</p>
 
 <p>Set EAC-specific add-ons under <code>specialisation.eac.configuration</code>. If your base configuration explicitly selects a kernel, set <code>specialisation.eac.configuration.boot.kernelPackages</code> to <code>pkgs.linuxPackages_cachyos-eac-bin</code> or another compatible signed kernel package set. The module checks the selected kernel's required config options.</p>
 
@@ -294,6 +296,21 @@ nix run .#linux_cachyos-eac-bin.enroll
 </code></pre>
 
 <p>On an existing installation, run <code>sudo nixos-rebuild boot --install-bootloader</code> to replace the EFI file even when its version is unchanged. The signed loader occupies the regular systemd-boot path. With Secure Boot enforcing, your other kernel entries also need signatures that your firmware trusts.</p>
+
+<h4>Fortnite</h4>
+
+<p>With <code>chaotic.cachyos-eac.enable</code> set, add the Epic Games Launcher to the EAC specialisation.</p>
+
+<pre lang="nix"><code class="language-nix">
+specialisation.eac.configuration = { pkgs, ... }: {
+  nixpkgs.config.allowUnfreePackages = [ "epic-games-launcher" ];
+  environment.systemPackages = [ pkgs.epic-games-launcher ];
+};
+</code></pre>
+
+<p>Enroll the CA and install the signed loader as described above, then reboot into the EAC specialisation. If the base configuration pins a kernel or an NVIDIA branch, select the signed kernel and a compatible NVIDIA branch in <code>specialisation.eac.configuration</code>. For signed NVIDIA open modules, use <code>hardware.nvidia.branch = "stable"</code> and <code>hardware.nvidia.open = true</code>.</p>
+
+<p>Install Fortnite through the launcher and complete Epic's Easy Anti-Cheat setup. If the installer fails to authenticate inside the launcher sandbox, rerun its <code>pkexec</code> command from your desktop session with <code>systemd-run --user --wait --pipe</code> in front. NixOS starts the installed service on demand through <code>easyanticheat_eos.socket</code>.</p>
 
 <p>For a manually configured EAC specialisation and a separate firmware entry with stock systemd, use this installer hook and register <code>\EFI\cachyos-eac\systemd-bootx64.efi</code> as a firmware boot option. After starting that option, choose the EAC specialisation from the menu.</p>
 

@@ -190,11 +190,14 @@ in
           machine.succeed(f"cmp ${kernel}/bzImage /boot{kernel_path}")
           machine.succeed("sbctl create-keys")
           machine.succeed("sbctl enroll-keys --yes-this-might-brick-my-machine")
+          # Give the authenticated EFI writes distinct timestamps.
+          machine.succeed("sleep 2")
           machine.succeed("enroll-cachyos-eac")
           assert "already enrolled" in machine.succeed("enroll-cachyos-eac")
           machine.succeed("test ! -e /var/lib/sbctl/keys/custom/db/cachyos-eac-ca.der")
           machine.succeed(f"bootctl set-oneshot {entry.rsplit('/', 1)[1]}")
           machine.reboot()
+          machine.wait_for_unit("easyanticheat_eos.socket")
           machine.wait_for_unit("multi-user.target")
           status = machine.succeed("bootctl status")
           assert "Secure Boot: enabled (user)" in status, status

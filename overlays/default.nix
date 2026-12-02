@@ -204,6 +204,8 @@ in
 
   dr460nized-kde-theme = final.callPackage ../pkgs/dr460nized-kde-theme { };
 
+  epic-games-launcher = final.callPackage ../pkgs/epic-games-launcher { };
+
   evil-helix_git = callOverride ../pkgs/helix-git { evil = true; };
 
   fetchTorGit = callOverride ../pkgs/fetchtorgit { };

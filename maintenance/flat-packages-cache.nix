@@ -25,6 +25,8 @@ legacyPackages: {
 
   x86_64-linux."dr460nized-kde-theme" = legacyPackages.x86_64-linux.dr460nized-kde-theme;
 
+  x86_64-linux."epic-games-launcher" = legacyPackages.x86_64-linux.epic-games-launcher;
+
   x86_64-linux."evil-helix_git" = legacyPackages.x86_64-linux.evil-helix_git;
 
   x86_64-linux."firedragon-bin" = legacyPackages.x86_64-linux.firedragon-bin;
