@@ -1,7 +1,7 @@
 {
-  "version": "unstable-20261130030225-14e38c6",
-  "rev": "14e38c67c212e556ef7af4203e840cce087db0db",
-  "hash": "sha256-gVciDemtMdUY2mg4VICurbqeRGKBMi5tTiHEVdZqJf4=",
+  "version": "unstable-20261202010029-ef03b21",
+  "rev": "ef03b21271064b555c2bb6789a2b5dd0d07c445a",
+  "hash": "sha256-QMs/OcZJgbIquTf3wjm7NGX/1+nXu4oMONnfMLvyKBk=",
   "subprojects": {
     "vkroots": {
       "directory": "vkroots-unstable",
