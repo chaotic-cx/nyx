@@ -13,7 +13,23 @@ let
     inherit (current) rev hash;
   };
 
+  # libutil needs boost >=1.93 but nixDependencies pins 1.89; no stable 1.93
+  # exists, so use beta1 (BOOST_VERSION 109300).
+  boost193 = final.lib.fix (
+    self:
+    final.callPackage "${flakes.nixpkgs}/pkgs/development/libraries/boost/generic.nix" {
+      version = "1.93.0";
+      boost-build = final.boost-build.override { useBoost = self; };
+      src = final.fetchurl {
+        url = "https://archives.boost.io/beta/1.93.0.beta1/source/boost_1_93_0_b1.tar.bz2";
+        hash = "sha256-0ZURX0iM8aMGcKAFln8oqTNHHwAVHk7vN7Y+CF9gUo0=";
+      };
+    }
+  );
+
   addFixes = _finalScope: prevScope: {
+    boost = boost193;
+
     nix-expr = prevScope.nix-expr.overrideAttrs (prevAttrs: {
       nativeBuildInputs = (prevAttrs.nativeBuildInputs or [ ]) ++ [
         final.pkg-config
