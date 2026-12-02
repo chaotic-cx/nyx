@@ -2,6 +2,7 @@ fromFlakes:
 let
   modulesPerFile = {
     appmenu-gtk3-module = import ./appmenu-gtk3-module.nix;
+    cachyos-eac = import ./cachyos-eac.nix;
     duckdns = import ./duckdns.nix;
     hdr = import ./hdr.nix;
     mesa-git = import ./mesa-git.nix;
