@@ -1,6 +1,7 @@
 {
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/f6klj9g99c2w9fmsdghjrlvfjyb2mb39-acer-wmi-battery-x86_64-unknown-linux-gnu-7.3.7-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/aqar51gwijqh2x14dziy3cmdhvblyi8k-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
+  "linuxPackages_cachyos.aws-neuronx" = "/nix/store/s4ma30crzyas0mwhmw8199h3yxwzjkis-aws-neuronx-2.31.8.0-7.3.7-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.bcachefs" = "/nix/store/jf1xnkkzykflyh64nvr7934sbxxc8vfd-bcachefs-x86_64-unknown-linux-gnu-7.3.7-1.39.7";
   "linuxPackages_cachyos.bcc" = "/nix/store/nga2r80qc84513zzf0vapsaz8a7pwbr7-bcc-0.37.0-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.bpftrace" = "/nix/store/w5jjp7l11zr2ykc8biarzva6lva826q5-bpftrace-x86_64-unknown-linux-gnu-0.27.1";
@@ -15,7 +16,7 @@
   "linuxPackages_cachyos.evdi" = "/nix/store/93lf2f2hzwnc7vxldi3wh35h3h4x6vpc-evdi-x86_64-unknown-linux-gnu-1.15.1";
   "linuxPackages_cachyos.hyperv-daemons" = "/nix/store/kdjjhwvi58hwhrfhp603gacb8n1i1ibf-hyperv-daemons-x86_64-unknown-linux-gnu-7.3.7-bin";
   "linuxPackages_cachyos.linux-gpib" = "/nix/store/005291q02a07icajryd41n41kg4kbkby-linux-gpib-kernel-x86_64-unknown-linux-gnu-4.3.7";
-  "linuxPackages_cachyos.mm-tools" = "/nix/store/hz1ghvbl41w9pxki87z71mvc09jh9z67-mm-tools-x86_64-unknown-linux-gnu-6.18.65";
+  "linuxPackages_cachyos.mm-tools" = "/nix/store/m8gz1fxa5gav8qjjz0bk3vr6px742f92-mm-tools-x86_64-unknown-linux-gnu-6.18.66";
   "linuxPackages_cachyos.mwprocapture" = "/nix/store/g20ym95gvv63wx6ib21gnjvvz5knhk9a-mwprocapture-x86_64-unknown-linux-gnu-1.3.4458-7.3.7";
   "linuxPackages_cachyos.netatop" = "/nix/store/kvmrqk3yfhjp4prjph5h3rsdl1a7cvfj-netatop-7.3.7-3.2.2-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.nvidia_x11_beta_open" = "/nix/store/p7dy3wwnq5qj72iyh9ar086s90pqxqzi-nvidia-open-x86_64-unknown-linux-gnu-595.45.04-7.3.7";
@@ -23,7 +24,7 @@
   "linuxPackages_cachyos.odp-dpdk" = "/nix/store/k8b44jzpqlmc7ldf662hf44vgkv54dcw-odp-dpdk-x86_64-unknown-linux-gnu-1.51.0.0_DPDK_24.11";
   "linuxPackages_cachyos.openafs" = "/nix/store/2jd0b6k5flgbfwl3nqzk9qavryr06kr7-openafs-x86_64-unknown-linux-gnu-1.8.16.1-7.3.7-cachyos";
   "linuxPackages_cachyos.opensnitch-ebpf" = "/nix/store/y3azxg8zby60qsb99w804bvy9hdpk8l5-opensnitch_ebpf-x86_64-unknown-linux-gnu-1.8.0-7.3.7";
-  "linuxPackages_cachyos.pktgen" = "/nix/store/7x8w1g7ny3707ql8dms22i35hmdwj79q-pktgen-x86_64-unknown-linux-gnu-26.03.0";
+  "linuxPackages_cachyos.pktgen" = "/nix/store/y8dijj7mrqxr3wbq1cbip6cdv85nxmdm-pktgen-x86_64-unknown-linux-gnu-26.11.0";
   "linuxPackages_cachyos.rr-zen_workaround" = "/nix/store/033jigvnzq2s70m9vhb7kdb8aasflh9y-rr-zen_workaround-x86_64-unknown-linux-gnu-5.10.0";
   "linuxPackages_cachyos.rtl8188eus-aircrack" = "/nix/store/s8rz2v7v1hv4wfxvrqnsjbd36i99ms6j-rtl8188eus-aircrack-x86_64-unknown-linux-gnu-7.3.7-unstable-2026-10-23";
   "linuxPackages_cachyos.rtl8821cu" = "/nix/store/y6x7qk84cjy7fqmsy37x9mjfp88c7n7y-rtl8821cu-x86_64-unknown-linux-gnu-7.3.7-unstable-2025-12-15";
