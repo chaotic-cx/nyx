@@ -99,6 +99,7 @@ let
 
   # Too much variations
   cachyosPackages = callOverride ../pkgs/linux-cachyos { };
+  cachyosBinPackages = final.callPackage ../pkgs/linux-cachyos-bin { };
   isCachyosSupported = cachyosPackages.cachyos-lto.recurseForDerivations or true;
   cachyosDrvDropUpdateScript = drv: if isCachyosSupported then drvDropUpdateScript drv else drv;
   isCachyosRCLatest = final.lib.versionOlder cachyosPackages.cachyos-gcc.kernel.version cachyosPackages.cachyos-rc.kernel.version;
@@ -254,6 +255,7 @@ in
   libportal_git = callOverride ../pkgs/libportal-git { };
 
   linux_cachyos = cachyosPackages.cachyos-lto.kernel;
+  linux_cachyos-eac-bin = cachyosBinPackages.kernel;
   linux_cachyos-lto = cachyosPackages.cachyos-lto.kernel;
   linux_cachyos-lto-znver4 = cachyosPackages.cachyos-lto-znver4.kernel;
   linux_cachyos-gcc = cachyosPackages.cachyos-gcc.kernel;
@@ -267,6 +269,7 @@ in
   linux_cachyos-rt-bore = cachyosPackages.cachyos-rt-bore.kernel;
 
   linuxPackages_cachyos = cachyosPackages.cachyos-lto;
+  linuxPackages_cachyos-eac-bin = cachyosBinPackages;
   linuxPackages_cachyos-lto = cachyosPackages.cachyos-lto;
   linuxPackages_cachyos-lto-znver4 = cachyosPackages.cachyos-lto-znver4;
   linuxPackages_cachyos-gcc = cachyosPackages.cachyos-gcc;
@@ -452,6 +455,9 @@ in
   };
 
   swaylock-plugin_git = callOverride ../pkgs/swaylock-plugin-git { };
+
+  systemd-boot-cachyos-signed = cachyosBinPackages.signedBootloader;
+  systemd_cachyos-eac = cachyosBinPackages.systemdWithSignedBootloader;
 
   tde2e_git = callOverride ../pkgs/tdlib-git/tde2e.nix { };
   tdlib_git = callOverride ../pkgs/tdlib-git { };

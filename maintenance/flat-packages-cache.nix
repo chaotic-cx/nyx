@@ -68,6 +68,8 @@ legacyPackages: {
 
   x86_64-linux."linux_cachyos-bore" = legacyPackages.x86_64-linux.linux_cachyos-bore;
 
+  x86_64-linux."linux_cachyos-eac-bin" = legacyPackages.x86_64-linux.linux_cachyos-eac-bin;
+
   x86_64-linux."linux_cachyos-eevdf" = legacyPackages.x86_64-linux.linux_cachyos-eevdf;
 
   x86_64-linux."linux_cachyos-gcc" = legacyPackages.x86_64-linux.linux_cachyos-gcc;
@@ -214,6 +216,11 @@ legacyPackages: {
   x86_64-linux."sway_git" = legacyPackages.x86_64-linux.sway_git;
 
   x86_64-linux."swaylock-plugin_git" = legacyPackages.x86_64-linux.swaylock-plugin_git;
+
+  x86_64-linux."systemd-boot-cachyos-signed" =
+    legacyPackages.x86_64-linux."systemd-boot-cachyos-signed";
+
+  x86_64-linux."systemd_cachyos-eac" = legacyPackages.x86_64-linux.systemd_cachyos-eac;
 
   x86_64-linux."tde2e_git" = legacyPackages.x86_64-linux.tde2e_git;
 
