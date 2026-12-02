@@ -167,6 +167,7 @@ let
         }
         // features;
         updateScript = callPackage ./update.nix { inherit repo; };
+        enroll = callPackage ./enroll.nix { inherit eacCertificate; };
       };
       meta = {
         description = "CachyOS-signed Linux kernel for Easy Anti-Cheat Linux v2";

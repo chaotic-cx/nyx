@@ -149,7 +149,7 @@ in
         ];
         environment.etc."machine-id".text = "1234567890abcdef1234567890abcdef\n";
         environment.systemPackages = [
-          pkgs.openssl
+          pkgs.linux_cachyos-eac-bin.enroll
           pkgs.sbctl
           pkgs.sbsigntool
           pkgs.tpm2-tools
@@ -189,9 +189,10 @@ in
           initrd_path = machine.succeed(f"sed -n 's/^initrd //p' {entry}").strip()
           machine.succeed(f"cmp ${kernel}/bzImage /boot{kernel_path}")
           machine.succeed("sbctl create-keys")
-          machine.succeed("mkdir -p /var/lib/sbctl/keys/custom/db")
-          machine.succeed(f"openssl x509 -in {cert} -outform DER -out /var/lib/sbctl/keys/custom/db/cachyos-eac.der")
-          machine.succeed("sbctl enroll-keys --custom --yes-this-might-brick-my-machine")
+          machine.succeed("sbctl enroll-keys --yes-this-might-brick-my-machine")
+          machine.succeed("enroll-cachyos-eac")
+          assert "already enrolled" in machine.succeed("enroll-cachyos-eac")
+          machine.succeed("test ! -e /var/lib/sbctl/keys/custom/db/cachyos-eac-ca.der")
           machine.succeed(f"bootctl set-oneshot {entry.rsplit('/', 1)[1]}")
           machine.reboot()
           machine.wait_for_unit("multi-user.target")

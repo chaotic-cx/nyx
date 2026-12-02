@@ -287,7 +287,13 @@ chaotic.cachyos-eac.enable = true;
 
 <p>Set EAC-specific add-ons under <code>specialisation.eac.configuration</code>. If your base configuration explicitly selects a kernel, set <code>specialisation.eac.configuration.boot.kernelPackages</code> to <code>pkgs.linuxPackages_cachyos-eac-bin</code> or another compatible signed kernel package set. The module checks the selected kernel's required config options.</p>
 
-<p>Enroll the <a href="https://wiki.cachyos.org/configuration/easy_anti_cheat/#if-you-already-use-secure-boot">CachyOS EAC CA</a>, available as <code>pkgs.systemd-boot-cachyos-signed.certificate</code>, in your existing Secure Boot database. On an existing installation, run <code>sudo nixos-rebuild boot --install-bootloader</code> to replace the EFI file even when its version is unchanged. The signed loader occupies the regular systemd-boot path. With Secure Boot enforcing, your other kernel entries also need signatures that your firmware trusts.</p>
+<p>If Secure Boot is already set up with <code>sbctl</code>, run the enrollment script from a Nyx checkout. It appends Nyx's packaged certificate to the existing Secure Boot database and cleans up the temporary certificate and configuration files. <a href="https://wiki.cachyos.org/configuration/easy_anti_cheat/#if-you-already-use-secure-boot">CachyOS EAC CA enrollment</a></p>
+
+<pre lang="sh"><code class="language-sh">
+nix run .#linux_cachyos-eac-bin.enroll
+</code></pre>
+
+<p>On an existing installation, run <code>sudo nixos-rebuild boot --install-bootloader</code> to replace the EFI file even when its version is unchanged. The signed loader occupies the regular systemd-boot path. With Secure Boot enforcing, your other kernel entries also need signatures that your firmware trusts.</p>
 
 <p>For a manually configured EAC specialisation and a separate firmware entry with stock systemd, use this installer hook and register <code>\EFI\cachyos-eac\systemd-bootx64.efi</code> as a firmware boot option. After starting that option, choose the EAC specialisation from the menu.</p>
 
