@@ -89,8 +89,12 @@ gitOverride (
     postOverride = prevAttrs: {
       doCheck = !is32bit;
 
+      mesonFlags = (prevAttrs.mesonFlags or [ ]) ++ [ "-Dbasu:audit=disabled" ];
+
       nativeBuildInputs = (prevAttrs.nativeBuildInputs or [ ]) ++ [
         final.wayland-scanner
+        final.gperf
+        final.getent
       ];
 
       buildInputs = (prevAttrs.buildInputs or [ ]) ++ [
@@ -124,6 +128,10 @@ gitOverride (
 
           cp -R ${final.vk-bootstrap.src} vk-bootstrap
           chmod -R +w vk-bootstrap
+
+          # extra-update.sh skips wrap-git subprojects such as basu.
+          cp -R ${final.basu.src} basu
+          chmod -R +w basu
         )
       '';
 
@@ -200,6 +208,10 @@ gitOverride (
           if [ -d "packagefiles/${imguiDir}" ]; then
             cp -R "packagefiles/${imguiDir}"/* imgui/
           fi
+
+          patchShebangs basu/src/basic/generate-gperfs.py \
+            basu/src/basic/generate-cap-list.sh \
+            basu/src/basic/generate-errno-list.sh
         )
       '';
     };
