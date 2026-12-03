@@ -43,8 +43,8 @@ on:
           - full
           - missing
           - none
-  # actually skipping `pull_request_target` below, but needed for PR status
-  pull_request_target:
+  # actually skipping `pull_request` below, but needed for PR status
+  pull_request:
 
 permissions:
   contents: write
@@ -59,17 +59,11 @@ jobs:
     outputs:
       built: ${{ steps.build.outcome == 'success' || steps.prebuild.outcome == 'success' }}
     steps:
-      - name: Checkout base for local actions
-        uses: actions/checkout@v7
-      - name: Check PR Trust
-        id: trust
-        uses: ./.github/actions/check-pr-trust
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          allow-unsafe-pr-checkout: ${{ steps.trust.outputs.is_safe == 'true' }}
       # identical to build.yml
       - name: Install Nix
         uses: cachix/install-nix-action@v32

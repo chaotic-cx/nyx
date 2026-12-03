@@ -1,7 +1,7 @@
 name: Organize pull requests
 on:
   merge_group:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 concurrency:
@@ -16,16 +16,10 @@ jobs:
     outputs:
       fmt: ${{ steps.linter.outcome }}
     steps:
-      - name: Checkout base for local actions
-        uses: actions/checkout@v7
-      - name: Check PR Trust
-        id: trust
-        uses: ./.github/actions/check-pr-trust
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          allow-unsafe-pr-checkout: ${{ steps.trust.outputs.is_safe == 'true' }}
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:

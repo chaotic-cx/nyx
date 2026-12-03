@@ -39,8 +39,8 @@ on:
           - full
           - missing
           - none
-  # actually skipping `pull_request_target` below, but needed for PR status
-  pull_request_target:
+  # actually skipping `pull_request` below, but needed for PR status
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
@@ -54,23 +54,17 @@ concurrency:
 jobs:
   build-all-check-files:
     name: Build-all check changed files
-    if: github.event_name == 'pull_request_target' && github.event.pull_request.draft != true
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     outputs:
       class: ${{ steps.check.outputs.class }}
       prebuild-targets: ${{ steps.check.outputs.prebuild-targets }}
     steps:
-      - name: Checkout base for local actions
-        uses: actions/checkout@v7
-      - name: Check PR Trust
-        id: trust
-        uses: ./.github/actions/check-pr-trust
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          allow-unsafe-pr-checkout: ${{ steps.trust.outputs.is_safe == 'true' }}
       - name: Check changed files
         id: check
         env:
@@ -130,7 +124,7 @@ jobs:
         call-build-matrix-x86_64-linux,
       ]
     if: |
-      !cancelled() && github.event_name == 'pull_request_target' &&
+      !cancelled() && github.event_name == 'pull_request' &&
       (needs.build-all-check-files.outputs.class == 'heavy' ||
         needs.call-build-matrix-x86_64-linux.result == 'success' ||
         needs.call-garuda-prebuild-x86_64-linux.result == 'success')
@@ -145,7 +139,7 @@ jobs:
     if: |
       !failure() && !cancelled() &&
       github.event.pull_request.draft != true &&
-      (github.event_name == 'workflow_dispatch' || inputs.is_workflow_call == true || (github.event_name == 'pull_request_target' && needs.build-all-check-files.outputs.class == 'normal'))
+      (github.event_name == 'workflow_dispatch' || inputs.is_workflow_call == true || (github.event_name == 'pull_request' && needs.build-all-check-files.outputs.class == 'normal'))
     runs-on: ubuntu-latest
     timeout-minutes: 1440
     outputs:
@@ -153,17 +147,11 @@ jobs:
     env:
       SAVE_FAILURES: ${{ inputs.commit-failures || false }}
     steps:
-      - name: Checkout base for local actions
-        uses: actions/checkout@v7
-      - name: Check PR Trust
-        id: trust
-        uses: ./.github/actions/check-pr-trust
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          allow-unsafe-pr-checkout: ${{ steps.trust.outputs.is_safe == 'true' }}
       # identical to build.yml
       - name: Install Nix
         uses: cachix/install-nix-action@v32
@@ -211,7 +199,7 @@ jobs:
           fi
         env:
           NYX_WD: ${{ runner.temp }}
-          NYX_PUSH_ALL: ${{ github.event_name == 'pull_request_target' && '0' || '1' }}
+          NYX_PUSH_ALL: ${{ github.event_name == 'pull_request' && '0' || '1' }}
           NYX_PIN: ${{ inputs.pin || 'none' }}
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
           WORKER_URL: ${{ secrets.WORKER_URL }}
