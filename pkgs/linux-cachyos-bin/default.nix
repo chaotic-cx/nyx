@@ -4,6 +4,7 @@
   fetchurl,
   runCommand,
   linuxPackages,
+  nvidia_cachyos,
   zfs_cachyos,
   zstd,
   kmod,
@@ -96,13 +97,14 @@ let
   nvidiaPackages =
     let
       matchVersion =
-        expected: package:
+        source: expected: package:
         assert lib.assertMsg (
           package.version == expected
-        ) "CachyOS EAC needs NVIDIA userspace ${expected}, but Nixpkgs provides ${package.version}.";
+        ) "CachyOS EAC needs NVIDIA userspace ${expected}, but ${source} provides ${package.version}.";
         package;
       production =
-        (matchVersion manifest.nvidiaOpenVersion linuxPackages.nvidiaPackages.production).overrideAttrs
+        (matchVersion "Chaotic Nyx's nvidia_cachyos" manifest.nvidiaOpenVersion nvidia_cachyos)
+        .overrideAttrs
           (old: {
             passthru = old.passthru // {
               mod = throw "The CachyOS EAC production driver requires hardware.nvidia.open = true.";
@@ -110,7 +112,9 @@ let
             };
           });
       legacy_580 =
-        (matchVersion manifest.nvidia580Version linuxPackages.nvidiaPackages.legacy_580).overrideAttrs
+        (matchVersion "Nixpkgs' linuxPackages.nvidiaPackages.legacy_580" manifest.nvidia580Version
+          linuxPackages.nvidiaPackages.legacy_580
+        ).overrideAttrs
           (old: {
             passthru = old.passthru // {
               mod = modulePackage "nvidia-580xx" manifest.nvidia580Version lib.licenses.unfree;
