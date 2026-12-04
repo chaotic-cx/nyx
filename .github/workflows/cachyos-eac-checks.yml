@@ -1,8 +1,6 @@
 name: CachyOS EAC checks
 on:
-  pull_request:
-    paths:
-      - "pkgs/linux-cachyos-bin/**"
+  workflow_call:
 
 permissions:
   contents: read
@@ -14,6 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
       - name: Enable KVM for Nix builds
         run: sudo chmod a+rw /dev/kvm
@@ -24,6 +23,9 @@ jobs:
             accept-flake-config = true
             sandbox-fallback = false
             system-features = big-parallel gccarch-x86-64-v3 kvm nixos-test
+            substituters = https://nyx-cache.chaotic.cx/ https://cache.nixos.org/
+            trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=
+          install_options: --daemon
       - name: Run CachyOS EAC checks
         run: |
           nix build --no-link -L \

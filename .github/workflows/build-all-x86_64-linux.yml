@@ -59,6 +59,7 @@ jobs:
     outputs:
       class: ${{ steps.check.outputs.class }}
       prebuild-targets: ${{ steps.check.outputs.prebuild-targets }}
+      cachyos-eac: ${{ steps.check.outputs.cachyos-eac }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -76,6 +77,10 @@ jobs:
              "linux_cachyos-lto-znver4"]
         run: |
           diff=$(git diff --no-renames --name-only ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }})
+
+          if grep -q '^pkgs/linux-cachyos-bin/' <<< "$diff"; then
+            echo "cachyos-eac=true" >> "$GITHUB_OUTPUT"
+          fi
 
           # GCC and LTO share the main manifest and build out-of-tree modules.
           mainline_files='^pkgs/linux-cachyos/(manifest\.json|config-vars/cachyos(-gcc|-lto)?\.json|config-nix/cachyos(-gcc|-lto)?\.x86_64-linux\.nix)$'
@@ -251,6 +256,21 @@ jobs:
             ${{ runner.temp }}/*.txt
             ${{ runner.temp }}/*.nix
 
+  call-cachyos-eac-checks:
+    name: Call CachyOS EAC checks
+    needs:
+      [
+        build-all-check-files,
+        build-all-x86_64-linux,
+        call-garuda-build-all-x86_64-linux,
+      ]
+    if: |
+      !failure() && !cancelled() &&
+      needs.build-all-check-files.outputs.cachyos-eac == 'true' &&
+      (needs.build-all-x86_64-linux.result == 'success' ||
+        needs.call-garuda-build-all-x86_64-linux.result == 'success')
+    uses: ./.github/workflows/cachyos-eac-checks.yml
+
   build-all-status-check-x86_64-linux:
     name: Build-all Status Check x86-64 Linux
     needs:
@@ -260,6 +280,7 @@ jobs:
         call-garuda-prebuild-x86_64-linux,
         call-build-matrix-x86_64-linux,
         call-garuda-build-all-x86_64-linux,
+        call-cachyos-eac-checks,
       ]
     if: always()
     runs-on: ubuntu-latest
