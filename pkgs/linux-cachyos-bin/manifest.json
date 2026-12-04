@@ -1,38 +1,38 @@
 {
-  "version": "7.3.5",
-  "pkgVersion": "7.3.5-2",
-  "modDirVersion": "7.3.5-2-cachyos-eac",
-  "nvidiaOpenVersion": "620.73.04",
+  "version": "7.3.7",
+  "pkgVersion": "7.3.7-3",
+  "modDirVersion": "7.3.7-3-cachyos-eac",
+  "nvidiaOpenVersion": "620.85.02",
   "nvidia580Version": "580.196.07",
-  "zfsVersion": "2.4.4",
+  "zfsVersion": "2.4.5",
   "source": {
-    "tag": "cachyos-7.3.5-2",
-    "hash": "sha256-uyKtmeEEL66IO6txNm+DOTZ7dMBFAE/pKtSSMzkJLgc="
+    "tag": "cachyos-7.3.7-2",
+    "hash": "sha256-SKwCKs8VnAwNbvmnmGjm/v3iDqp4sC79Ny1kYHxvjYY="
   },
   "packages": {
     "kernel": {
-      "file": "linux-cachyos-eac-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "sha256-i5PoJSXsbmdX1rHY+yLGG0cJ+7YjmuqZEX6d+ZIHi/k="
+      "file": "linux-cachyos-eac-7.3.7-3-x86_64.pkg.tar.zst",
+      "hash": "sha256-HwFpVfMGTW0ui8KSYP62ps7hXAXOqGVqk1t1kNNNTMM="
     },
     "headers": {
-      "file": "linux-cachyos-eac-headers-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "sha256-F0nwT1vPCVEtlC9f8vEVgtZYlyl16UaV9VWWkyS51DA="
+      "file": "linux-cachyos-eac-headers-7.3.7-3-x86_64.pkg.tar.zst",
+      "hash": "sha256-ti47O9YNXcJ2No9Z6FB6GKnHRYm3Id+Hf8iPH+nbyF8="
     },
     "nvidia-open": {
-      "file": "linux-cachyos-eac-nvidia-open-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "sha256-HiU8372EjQTFLmm78gefNkCI6oF5v3FtxU/+POnTZb4="
+      "file": "linux-cachyos-eac-nvidia-open-7.3.7-3-x86_64.pkg.tar.zst",
+      "hash": "sha256-3/l5p9AWC3tlnOW2xQ3ph7cXsAZ+ZGPOTxk/2hcqjfA="
     },
     "nvidia-580xx": {
-      "file": "linux-cachyos-eac-nvidia-580xx-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "sha256-f967lxeQuXJ6+PtWCf+q7SH3/6ASNZtksUlgmvsddiQ="
+      "file": "linux-cachyos-eac-nvidia-580xx-7.3.7-3-x86_64.pkg.tar.zst",
+      "hash": "sha256-K0izIj/GgNw3B6kXBeVqz/FYUdcgvGtxV8SW3KZSNSI="
     },
     "r8125": {
-      "file": "linux-cachyos-eac-r8125-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "sha256-xv9Wz/upLkEM0z582uGmjgOka0BseJOgKPn67jAHFsU="
+      "file": "linux-cachyos-eac-r8125-7.3.7-3-x86_64.pkg.tar.zst",
+      "hash": "sha256-yEXu8k2gOt3rOjbghOitccp/Br87yH4pZ+L5vMhVlXM="
     },
     "zfs": {
-      "file": "linux-cachyos-eac-zfs-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "sha256-9IORPOIKNIIF/UsL7W7CXee6nWMXkC7AgvDQGsMJK2w="
+      "file": "linux-cachyos-eac-zfs-7.3.7-3-x86_64.pkg.tar.zst",
+      "hash": "sha256-NnpxUxXo9GhwGVcvvVf1Rsr+sNmLKo2bkF10J+Fjw9U="
     },
     "certificate": {
       "file": "cachyos-eac-signing-key-1-2-any.pkg.tar.zst",
