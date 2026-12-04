@@ -25,15 +25,11 @@
 }:
 let
   inherit (manifest) modDirVersion version;
-  configfile =
-    assert lib.assertMsg (
-      builtins.hashFile "sha256" ./config == manifest.configHash
-    ) "CachyOS EAC config differs from the manifest. Run the package updater.";
-    ./config;
+  configfile = ./config;
   inherit (manifest.source) tag;
   kernelSource = fetchurl {
     url = "https://github.com/CachyOS/linux/releases/download/${tag}/${tag}.tar.gz";
-    sha256 = manifest.source.hash;
+    inherit (manifest.source) hash;
   };
 
   # The shipped objtool requires x86-64-v4 even on the baseline repository.

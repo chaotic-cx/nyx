@@ -1,33 +1,35 @@
 {
   repo,
-  writeShellApplication,
-  fetchurl,
+  lib,
+  writeShellScript,
+  bash,
+  coreutils,
   curl,
-  gnupg,
+  diffutils,
+  gawk,
+  git,
   gnutar,
+  jq,
   kmod,
-  python3,
-  sbsigntool,
+  nix,
   zstd,
 }:
 let
-  extractIkconfig = fetchurl {
-    url = "https://raw.githubusercontent.com/torvalds/linux/v7.3/scripts/extract-ikconfig";
-    sha256 = "070020a9c5a0b9e6f7e24f5728073e8e62155be49133a9f3f37e8fc19230a9b1";
-  };
-in
-writeShellApplication {
-  name = "update-linux-cachyos-eac-bin";
-  runtimeInputs = [
+  path = lib.makeBinPath [
+    coreutils
     curl
-    gnupg
+    diffutils
+    gawk
+    git
     gnutar
+    jq
     kmod
-    python3
-    sbsigntool
+    nix
     zstd
   ];
-  text = ''
-    exec python3 ${./update.py} ${repo} ${extractIkconfig} "$@"
-  '';
-}
+in
+writeShellScript "update-linux-cachyos-eac-bin" ''
+  set -euo pipefail
+  export PATH=${path}
+  exec ${lib.getExe bash} ${./update.sh} ${lib.escapeShellArg repo} "$@"
+''

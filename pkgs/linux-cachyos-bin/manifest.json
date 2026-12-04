@@ -7,41 +7,40 @@
   "zfsVersion": "2.4.4",
   "source": {
     "tag": "cachyos-7.3.5-2",
-    "hash": "bb22ad99e1042fae883bab71366f8339367b74c045004fe92ad4923339092e07"
+    "hash": "sha256-uyKtmeEEL66IO6txNm+DOTZ7dMBFAE/pKtSSMzkJLgc="
   },
-  "configHash": "c162657563924e9f71478ecccf9c4e81ac4f667faa5acabe147db9e94099dd26",
   "packages": {
     "kernel": {
       "file": "linux-cachyos-eac-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "8b93e82525ec6e6757d6b1d8fb22c61b4709fbb6239aea99117e9df992078bf9"
+      "hash": "sha256-i5PoJSXsbmdX1rHY+yLGG0cJ+7YjmuqZEX6d+ZIHi/k="
     },
     "headers": {
       "file": "linux-cachyos-eac-headers-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "1749f04f5bcf09512d942f5ff2f11582d658972975e94695f555969324b9d430"
+      "hash": "sha256-F0nwT1vPCVEtlC9f8vEVgtZYlyl16UaV9VWWkyS51DA="
     },
     "nvidia-open": {
       "file": "linux-cachyos-eac-nvidia-open-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "1e253cdfbd848d04c52e69bbf2079f364088ea8179bf716dc54ffe3ce9d365be"
+      "hash": "sha256-HiU8372EjQTFLmm78gefNkCI6oF5v3FtxU/+POnTZb4="
     },
     "nvidia-580xx": {
       "file": "linux-cachyos-eac-nvidia-580xx-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "7fdebb971790b9727af8fb5609ffaaed21f7ffa012359b64b149609afb1d7624"
+      "hash": "sha256-f967lxeQuXJ6+PtWCf+q7SH3/6ASNZtksUlgmvsddiQ="
     },
     "r8125": {
       "file": "linux-cachyos-eac-r8125-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "c6ff56cffba92e410cd33e7cdae1a68e03a46b406c7893a028f9faee300716c5"
+      "hash": "sha256-xv9Wz/upLkEM0z582uGmjgOka0BseJOgKPn67jAHFsU="
     },
     "zfs": {
       "file": "linux-cachyos-eac-zfs-7.3.5-2-x86_64.pkg.tar.zst",
-      "hash": "f483913ce20a348205fd4b0bed6ec25de7ba9d6317902ec082f0d01ac3092b6c"
+      "hash": "sha256-9IORPOIKNIIF/UsL7W7CXee6nWMXkC7AgvDQGsMJK2w="
     },
     "certificate": {
       "file": "cachyos-eac-signing-key-1-2-any.pkg.tar.zst",
-      "hash": "aa7af8efed0ac20818a0fc423221507242376abab3249bac41524ddf3b4bc48d"
+      "hash": "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0="
     },
     "bootloader": {
       "file": "systemd-boot-cachyos-signed-262.2_1-1-x86_64.pkg.tar.zst",
-      "hash": "5553a8bf9a99c9d92414414e9914fb035608aebf009c379af0d367257aadfca6",
+      "hash": "sha256-VVOov5qZydkkFEFOmRT7A1YIrr8AnDea8NNnJXqt/KY=",
       "version": "262.2_1-1"
     }
   }

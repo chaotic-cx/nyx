@@ -23,15 +23,19 @@ treefmt --ci
 statix check .
 deadnix --fail . --exclude "${GENERATED_NIX[@]}"
 
-_FIND_EXCLUDES=()
+_RG_GLOBS=(--glob '*.nix' --glob '!.git/**')
 for _f in "${GENERATED_NIX[@]}"; do
-  _FIND_EXCLUDES+=(-not -path "*/$_f")
+  _RG_GLOBS+=(--glob "!/$_f")
 done
-_SHORT_FILES=$(find . -type f -name '*.nix' "${_FIND_EXCLUDES[@]}" -print0 | (xargs -0 rg -P '[^\w"-\/\{](?!_?xs|_?id|_?[kvx]:)(_?[a-zA-Z_][a-zA-Z_-]?:)(?!\w)' || true) )
-if [[ -n "$_SHORT_FILES" ]]; then
+if _SHORT_FILES=$(rg --hidden "${_RG_GLOBS[@]}" -P '[^\w"-\/\{](?!_?xs|_?id|_?[kvx]:)(_?[a-zA-Z_][a-zA-Z_-]?:)(?!\w)' .); then
   echo "Lambda parameters can't have two letters or less (except: x, xs, id, k, v):"
   echo "$_SHORT_FILES"
   exit 1
+else
+  _RG_STATUS=$?
+  if [[ $_RG_STATUS != 1 ]]; then
+    exit "$_RG_STATUS"
+  fi
 fi
 
 prettier -c .
