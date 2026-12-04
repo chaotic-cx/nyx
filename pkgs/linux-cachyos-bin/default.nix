@@ -13,12 +13,17 @@ let
   manifest = lib.importJSON ./manifest.json;
   inherit (manifest) pkgVersion modDirVersion;
   repo = "https://mirror.cachyos.org/repo/x86_64/cachyos";
+  # The archive keeps every release immutable; the mirror only holds the
+  # current one and answers HTTP 200 with an HTML notice for pruned packages,
+  # which fetchurl reports as a hash mismatch instead of trying the next URL.
+  # The archive does not carry the release-independent packages, so they still
+  # come from the mirror.
   sources = lib.mapAttrs (
     _packageName: pin:
     fetchurl {
       urls = [
-        "${repo}/${pin.file}"
         "https://archive.cachyos.org/archive/cachyos/${pin.file}"
+        "${repo}/${pin.file}"
       ];
       sha256 = pin.hash;
     }
