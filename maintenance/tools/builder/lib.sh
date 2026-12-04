@@ -251,6 +251,12 @@ function feed_pins() {
 # Push logic
 function deploy() {
   if [ ! -s "$NIKS3_AUTH_TOKEN_FILE" ]; then
+    # Pull requests from forks never receive repository secrets, so there is
+    # nothing to push; the build itself was already done.
+    if [ "${GITHUB_EVENT_NAME:-}" = 'pull_request' ]; then
+      echo_warning "No key for cache push -- skipping deploy on pull request."
+      return 0
+    fi
     echo_error "No key for cache push -- failing to deploy."
     exit 23
   elif [ -s push.txt ]; then
