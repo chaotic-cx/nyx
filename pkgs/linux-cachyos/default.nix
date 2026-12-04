@@ -244,12 +244,15 @@ in
     if isUnsupported then
       throw "Cachyos ZFS is not supported on this system"
     else
-      final.zfs_2_4.overrideAttrs (prevAttrs: {
-        src = gccKernel.zfs_cachyos.src;
-        patches = [ ];
-        passthru = prevAttrs.passthru // {
-          kernelModuleAttribute = "zfs_cachyos";
-        };
-        postPatch = builtins.replaceStrings [ "grep --quiet '^Linux-M" ] [ "# " ] prevAttrs.postPatch;
-      });
+      final.zfs_2_4.overrideAttrs (
+        finalAttrs: prevAttrs: {
+          inherit (gccKernel.zfs_cachyos) src version;
+          name = "zfs-user-${finalAttrs.version}";
+          patches = [ ];
+          passthru = prevAttrs.passthru // {
+            kernelModuleAttribute = "zfs_cachyos";
+          };
+          postPatch = builtins.replaceStrings [ "grep --quiet '^Linux-M" ] [ "# " ] prevAttrs.postPatch;
+        }
+      );
 }

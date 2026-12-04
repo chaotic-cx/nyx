@@ -186,71 +186,83 @@ writeShellScript "update-cachyos" ''
   srcTag=$(printf "%s\n" "$pkgbuild" | parse_srctag)
   srcUrl="https://github.com/CachyOS/linux/releases/download/''${srcTag}/''${srcTag}.tar.gz"
 
-  if [[ "$localVer" == "$latestVer" && "$localTagrel" == "$latestTagrel" ]]; then
-    exit 0
-  fi
-
-  latestHash=$(nix-prefetch-url --type sha256 "$srcUrl" \
-    | xargs nix-hash --to-sri --type sha256)
-
   prefetch_git() {
     nix-prefetch-git --quiet "$@" | jq -r '.rev + " " + .hash'
   }
 
-  read rev hash < <(prefetch_git https://github.com/CachyOS/linux-cachyos.git)
-  configRev=$rev
-  configHash=$hash
-
-  configPath=$(nix-prefetch-git --quiet https://github.com/CachyOS/linux-cachyos.git | jq -r .path)
-
-  read rev hash < <(prefetch_git https://github.com/CachyOS/kernel-patches.git)
-  patchesRev=$rev
-  patchesHash=$hash
-
-  zfsRev=$(grep -Po '(?<=zfs.git#commit=)([^"]+)' \
-    "$configPath/linux-cachyos${suffix}/PKGBUILD")
-
-  read _ zfsHash < <(prefetch_git https://github.com/CachyOS/zfs.git --rev "$zfsRev")
-
-  jq \
-    --arg latestVer "$latestVer" \
-    --arg latestHash "$latestHash" \
-    --argjson latestTagrel "$latestTagrel" \
-    --arg configRev "$configRev" \
-    --arg configHash "$configHash" \
-    --arg patchesRev "$patchesRev" \
-    --arg patchesHash "$patchesHash" \
-    --arg zfsRev "$zfsRev" \
-    --arg zfsHash "$zfsHash" \
-    '
-      .linux.version = $latestVer |
-      .linux.hash = $latestHash |
-      .linux.tagrel = $latestTagrel |
-      .config.rev = $configRev |
-      .config.hash = $configHash |
-      .patches.rev = $patchesRev |
-      .patches.hash = $patchesHash |
-      .zfs.rev = $zfsRev |
-      .zfs.hash = $zfsHash
-    ' "$srcJson" | sponge "$srcJson"
-
-  printf "%s\n" "$pkgbuild" | grep '^:' | jq -Rn '
-    [inputs
-    | capture(":\\s*\"\\$\\{(?<key>[a-zA-Z0-9_]+):=(?<value>.*)\\}\"$") // empty]
-    | reduce .[] as $i ({}; .[$i.key] = $i.value)
-  ' > pkgs/linux-cachyos/config-vars/cachyos${mainFlavor}.json
-
-  ${lib.strings.concatMapStrings (flavor: ''
-    out=$(nix build \
-      ".#legacyPackages.x86_64-linux.linuxPackages_cachyos${flavor}.kernel.kconfigToNix" \
-      --no-link --print-out-paths 2>/dev/null) || true
-
-    if [ -n "$out" ] && [ -f "$out" ]; then
-      cat "$out" > pkgs/linux-cachyos/config-nix/cachyos${flavor}.x86_64-linux.nix
+  update_kernel() {
+    if [[ "$localVer" == "$latestVer" && "$localTagrel" == "$latestTagrel" ]]; then
+      return
     fi
-  '') (major.flavors or [ mainFlavor ])}
 
-  git add pkgs/linux-cachyos
-  git commit -m \
-    "linux_cachyos${suffix}: $localVer-$localTagrel -> $latestVer-$latestTagrel"
+    latestHash=$(nix-prefetch-url --type sha256 "$srcUrl" \
+      | xargs nix-hash --to-sri --type sha256)
+
+    read -r configRev configHash < <(prefetch_git https://github.com/CachyOS/linux-cachyos.git)
+    read -r patchesRev patchesHash < <(prefetch_git https://github.com/CachyOS/kernel-patches.git)
+
+    jq \
+      --arg latestVer "$latestVer" \
+      --arg latestHash "$latestHash" \
+      --argjson latestTagrel "$latestTagrel" \
+      --arg configRev "$configRev" \
+      --arg configHash "$configHash" \
+      --arg patchesRev "$patchesRev" \
+      --arg patchesHash "$patchesHash" \
+      '
+        .linux.version = $latestVer |
+        .linux.hash = $latestHash |
+        .linux.tagrel = $latestTagrel |
+        .config.rev = $configRev |
+        .config.hash = $configHash |
+        .patches.rev = $patchesRev |
+        .patches.hash = $patchesHash
+      ' "$srcJson" | sponge "$srcJson"
+
+    printf "%s\n" "$pkgbuild" | grep '^:' | jq -Rn '
+      [inputs
+      | capture(":\\s*\"\\$\\{(?<key>[a-zA-Z0-9_]+):=(?<value>.*)\\}\"$") // empty]
+      | reduce .[] as $i ({}; .[$i.key] = $i.value)
+    ' > pkgs/linux-cachyos/config-vars/cachyos${mainFlavor}.json
+
+    ${lib.strings.concatMapStrings (flavor: ''
+      out=$(nix build \
+        ".#legacyPackages.x86_64-linux.linuxPackages_cachyos${flavor}.kernel.kconfigToNix" \
+        --no-link --print-out-paths 2>/dev/null) || true
+
+      if [ -n "$out" ] && [ -f "$out" ]; then
+        cat "$out" > pkgs/linux-cachyos/config-nix/cachyos${flavor}.x86_64-linux.nix
+      fi
+    '') (major.flavors or [ mainFlavor ])}
+
+    git commit --only -m \
+      "linux_cachyos${suffix}: $localVer-$localTagrel -> $latestVer-$latestTagrel" -- \
+      "$srcJson" pkgs/linux-cachyos/config-vars/cachyos${mainFlavor}.json \
+      ${lib.escapeShellArgs (
+        map (flavor: "pkgs/linux-cachyos/config-nix/cachyos${flavor}.x86_64-linux.nix") (
+          major.flavors or [ mainFlavor ]
+        )
+      )}
+  }
+
+  update_zfs() {
+    zfsRev=$(printf "%s\n" "$pkgbuild" | grep -Po 'zfs\.git#commit=\K[0-9a-f]{40}' || true)
+    oldZfsRev=$(jq -r .zfs.rev "$srcJson")
+    if [[ -z "$zfsRev" || "$zfsRev" == "$oldZfsRev" ]]; then
+      return
+    fi
+
+    zfsPin=$(nix-prefetch-git --quiet https://github.com/CachyOS/zfs.git --rev "$zfsRev")
+    zfsPath=$(jq -er .path <<< "$zfsPin")
+    zfsVersion=$(awk '$1 == "Version:" { print $2; exit }' "$zfsPath/META")
+    : "''${zfsVersion:?Missing ZFS version in META}"
+    zfsHash=$(jq -er .hash <<< "$zfsPin")
+    oldZfsVersion=$(jq -r --arg rev "''${oldZfsRev:0:8}" '.zfs.version // $rev' "$srcJson")
+    jq --arg rev "$zfsRev" --arg hash "$zfsHash" --arg version "$zfsVersion" \
+      '.zfs = {$rev, $hash, $version}' "$srcJson" | sponge "$srcJson"
+    git commit --only -m "zfs_cachyos${suffix}: $oldZfsVersion -> $zfsVersion" -- "$srcJson"
+  }
+
+  update_kernel
+  update_zfs
 ''

@@ -136,7 +136,7 @@ let
           kernelMinSupportedMajorMinor = "1.0";
           kernelMaxSupportedMajorMinor = "99.99";
           enableUnsupportedExperimentalKernel = true;
-          inherit (prevAttrs.zfs_2_4) version;
+          version = versions.zfs.version or prevAttrs.zfs_2_4.version;
           tests = { };
           maintainers = with lib.maintainers; [
             pedrohlc
