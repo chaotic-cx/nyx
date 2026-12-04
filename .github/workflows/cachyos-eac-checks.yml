@@ -1,0 +1,32 @@
+name: CachyOS EAC checks
+on:
+  pull_request:
+    paths:
+      - "pkgs/linux-cachyos-bin/**"
+
+permissions:
+  contents: read
+
+jobs:
+  cachyos-eac:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Enable KVM for Nix builds
+        run: sudo chmod a+rw /dev/kvm
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            accept-flake-config = true
+            sandbox-fallback = false
+            system-features = big-parallel gccarch-x86-64-v3 kvm nixos-test
+      - name: Run CachyOS EAC checks
+        run: |
+          nix build --no-link -L \
+            .#checks.x86_64-linux.cachyos-eac-bin \
+            .#checks.x86_64-linux.cachyos-eac-bin-packages \
+            .#checks.x86_64-linux.cachyos-eac-systemd-boot
