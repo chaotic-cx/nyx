@@ -14,6 +14,7 @@
   zlib,
   zstd,
   sbsigntool,
+  kmod,
   callPackage,
   manifest,
   sources,
@@ -116,9 +117,14 @@ let
     ) "The binary CachyOS EAC kernel cannot change its randstruct seed.";
     stdenvNoCC.mkDerivation {
       pname = "linux-cachyos-eac-bin";
+      outputs = [
+        "out"
+        "modules"
+      ];
       inherit version;
       src = sources.kernel;
       nativeBuildInputs = [
+        kmod
         sbsigntool
         zstd
       ];
@@ -128,12 +134,14 @@ let
       installPhase = ''
         runHook preInstall
         sbverify --cert ${eacCertificate} ${moduleTree}/vmlinuz
-        mkdir -p "$out/lib/modules"
+        mkdir -p "$out"
+        mkdir -p "$modules/lib/modules"
         mv ${moduleTree}/vmlinuz "$out/bzImage"
         # aggregateModules expects Nixpkgs' kmodigest metadata. CachyOS
         # modules already carry their own signatures.
         touch ${moduleTree}/modules.cer
-        mv ${moduleTree} "$out/lib/modules/"
+        mv ${moduleTree} "$modules/lib/modules/"
+        depmod -b "$modules" "${modDirVersion}"
         runHook postInstall
       '';
       passthru = {
