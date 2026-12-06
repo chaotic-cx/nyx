@@ -54,5 +54,4 @@
   "linuxPackages_cachyos-gcc.tsme-test" = "/nix/store/4s2y3y6ryrk2k3q39ijf6h928p7gxqa7-tsme-test-7.3.7-unstable-2026-02-09";
   "linuxPackages_cachyos-gcc.vmm_clock" = "/nix/store/v9463p40r85gl5dxwrvd2f6yqj562mzw-vmm_clock-0.2.1";
   "linuxPackages_cachyos-gcc.yt6801" = "/nix/store/jbbdsqjnn7xi5v2kgyf9ywz583y389gk-yt6801-1.0.30-20250430";
-  "nvidia_cachyos-rc_open" = "/nix/store/nz2rigip985x9kn78gksfin11gfrbp98-nvidia-open-x86_64-unknown-linux-gnu-615.78.08-7.4-rc4";
 }
