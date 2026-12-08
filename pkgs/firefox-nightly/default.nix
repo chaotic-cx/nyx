@@ -122,5 +122,7 @@ mach.overrideAttrs (prevAttrs: {
       "$MOZ_SOURCE_REPO" > source-repo.txt
   '';
 
+  configureFlags = builtins.filter (flag: flag != "--enable-system-pixman") prevAttrs.configureFlags;
+
   patches = nyxUtils.removeByBaseNames removedPatches (prevAttrs.patches or [ ]);
 })
