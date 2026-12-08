@@ -138,6 +138,7 @@ lib.makeExtensible (self: {
   inherit kernel nvidiaPackages;
   inherit signedBootloader systemdWithSignedBootloader;
   inherit (self.kernel) kernelAtLeast kernelOlder stdenv;
+  inherit (linuxPackages) cpupower;
   nvidia_x11 = nvidiaPackages.stable;
   r8125 = modulePackage "r8125" pkgVersion lib.licenses.gpl2Only;
   zfs_cachyos = zfsModule;
