@@ -1,4 +1,6 @@
 {
+  "firefox-unwrapped_nightly" = "/nix/store/s3c7pd27043b7z7xdmgiajrlmky2l9an-firefox-nightly-unwrapped-164.0a1-20261208084846-1c3ff13";
+  "firefox_nightly" = "/nix/store/hfcxf9s9l7sgd5x41lbfknmy1p3ga0g4-firefox-nightly-164.0a1-20261208084846-1c3ff13";
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/l7rlrf50rxlqgayg6nxgsbg4s7mkrqff-acer-wmi-battery-x86_64-unknown-linux-gnu-7.3.8-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/c775srkmdg7gl27j4mzwpr112yxw83zy-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
   "linuxPackages_cachyos.aws-neuronx" = "/nix/store/5240cj8945iszjgy2b4ddyqmphvkpynr-aws-neuronx-2.31.8.0-7.3.8-x86_64-unknown-linux-gnu";
