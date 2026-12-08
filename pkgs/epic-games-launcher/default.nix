@@ -2,6 +2,7 @@
 {
   lib,
   appimageTools,
+  callPackage,
   fetchurl,
 }:
 let
@@ -17,6 +18,8 @@ let
 in
 appimageTools.wrapType2 {
   inherit pname version src;
+
+  passthru.updateScript = callPackage ./update.nix { };
 
   # The bundled Proton entry point uses Python and Wine uses GnuTLS.
   extraPkgs = pkgs: [
