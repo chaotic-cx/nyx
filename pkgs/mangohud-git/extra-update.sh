@@ -117,8 +117,8 @@ popd >/dev/null
 
 missing=$(grep -rhoE "^[[:space:]]*[^#[:space:]].*subproject\(['\"][^'\"]+" --include=meson.build "$_LATEST_PATH" |
   sed -E "s/.*subproject\(['\"]//" | sort -u | while read -r name; do
-  jq -e --arg name "$name" '.subprojects[$name] != null' "$tmp" >/dev/null || printf '%s\n' "$name"
-done)
+    jq -e --arg name "$name" '.subprojects[$name] != null' "$tmp" >/dev/null || printf '%s\n' "$name"
+  done)
 [ -z "$missing" ] || {
   echo "subprojects without manifest entry:" >&2
   printf '  %s\n' "$missing" >&2
