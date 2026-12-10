@@ -6,9 +6,26 @@
   ...
 }:
 
+let
+  # qtile master requires xcffib >= 1.14.0
+  xcffibVersion = "1.14.0";
+  pythonPackages = prev.python3Packages.overrideScope (
+    _pyFinal: pyPrev: {
+      xcffib = pyPrev.xcffib.overrideAttrs (_prevAttrs: {
+        version = xcffibVersion;
+        src = final.fetchPypi {
+          pname = "xcffib";
+          version = xcffibVersion;
+          hash = "sha256-GsMtBRp2kbKSLnlg8E5CF2JsGXQsO3ihLLeO2j5uqXc=";
+        };
+        __intentionallyOverridingVersion = true;
+      });
+    }
+  );
+in
 gitOverride {
   nyxKey = "qtile-module_git";
-  prev = prev.python3Packages.qtile;
+  prev = pythonPackages.qtile;
 
   newInputs = {
     wlroots = final.wlroots_0_20;
