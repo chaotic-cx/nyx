@@ -18,12 +18,28 @@ let
     rev = "v1.1.3";
     hash = "sha256-epSb26uLAbHYBDr+ju6rzFu4ozD/LUpRuou6hA/BFRM=";
   };
+
+  # Mesa master requires directx-headers >= 1.620.2
+  directxHeadersVersion = "1.621.0";
+  directxHeadersFor =
+    pkgs:
+    pkgs.directx-headers.overrideAttrs (_prevAttrs: {
+      version = directxHeadersVersion;
+      src = pkgs.fetchFromGitHub {
+        owner = "microsoft";
+        repo = "DirectX-Headers";
+        rev = "v${directxHeadersVersion}";
+        hash = "sha256-UaacWxnjBZ+k3NsWF4iUp1DaCNmDEIEZWGOXadl3eMw=";
+      };
+      __intentionallyOverridingVersion = true;
+    });
 in
 gitOverride (current: {
   newInputs =
     if final.stdenv.hostPlatform.isLinux then
       {
         wayland-protocols = final64.wayland-protocols_git;
+        directx-headers = directxHeadersFor final;
       }
       // (
         if is32bit then
