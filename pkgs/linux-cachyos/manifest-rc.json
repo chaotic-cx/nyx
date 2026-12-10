@@ -14,7 +14,8 @@
     "hash": "sha256-gIfHNIYD2v45l0Mf7N7Zh45j2LSA78IGYLCqD9ehSDo="
   },
   "zfs": {
-    "rev": "fb48c76e17d3e0092fbba430a9eec1960e1b9961",
-    "hash": "sha256-5OWQ3V7K/LwKJAgqgt7uxDNQ6tWqvNGcsHBCB4jOY/0="
+    "rev": "ee9e4c47d2e1693b5c74ddceda8b528be3870b73",
+    "hash": "sha256-yn8xJZYrZI5IXOW0F9GFHIZatMANPY13Ra/YewHGuRQ=",
+    "version": "2.4.5"
   }
 }
