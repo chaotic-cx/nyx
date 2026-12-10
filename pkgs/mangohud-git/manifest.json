@@ -1,7 +1,7 @@
 {
-  "version": "unstable-20261204191356-5cb6252",
-  "rev": "5cb625232a596155f06c80365ecd06fdecefa324",
-  "hash": "sha256-5dWxBFBbNn8uzTXD8g+znnKiIIpenm5k4Vme3RUbH0w=",
+  "version": "unstable-20261210114233-7c202d9",
+  "rev": "7c202d9d16c7241a803417968e13626c96f52e11",
+  "hash": "sha256-7KS5TV7thz1WXhlegFxyUYee+/8W8UGZ6mvCzSQvHrU=",
   "subprojects": {
     "basu": {
       "directory": "basu",
@@ -58,8 +58,8 @@
       "directory": "vkroots",
       "type": "git",
       "url": "https://github.com/Joshua-Ashton/vkroots.git",
-      "rev": "5106d8a0df95de66cc58dc1ea37e69c99afc9540",
-      "hash": "sha256-SgHFIWjifZ5L10/1RL7lXoX6evS5LsFvFKWMhHEHN0M="
+      "rev": "20733b938267dcac60f6ac105dbb757f9cc8df9c",
+      "hash": "sha256-2al+yXK56aye4+p3dCV6Fd5rinGbYz92bwCaJB+Jsl0="
     },
     "vulkan-headers": {
       "directory": "Vulkan-Headers-1.4.346",
