@@ -243,6 +243,10 @@ in
 
   helix_git = callOverride ../pkgs/helix-git { };
 
+  jscpd = final.callPackage ../pkgs/jscpd {
+    jscpdVersion = importJSON ../pkgs/jscpd/manifest.json;
+  };
+
   jujutsu_git = callOverride ../pkgs/jujutsu-git { };
 
   lan-mouse_git = callOverride ../pkgs/lan-mouse-git { };
