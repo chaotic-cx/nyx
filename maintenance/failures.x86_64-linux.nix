@@ -1,4 +1,5 @@
 {
+  "jovian-chaotic.pipewire" = "/nix/store/sljlr30ppp92awmajq5xnnrnw0931r7q-pipewire-1.6.12-jupiter0-jovian1";
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/l7rlrf50rxlqgayg6nxgsbg4s7mkrqff-acer-wmi-battery-x86_64-unknown-linux-gnu-7.3.8-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/c775srkmdg7gl27j4mzwpr112yxw83zy-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
   "linuxPackages_cachyos.aws-neuronx" = "/nix/store/c97zlcd1crgl771d8xkq15darlrd7r4f-aws-neuronx-2.31.8.0-7.3.8-x86_64-unknown-linux-gnu";
