@@ -1,17 +1,17 @@
 {
   "suffix": "-cachyos",
   "linux": {
-    "version": "7.4-rc5",
-    "hash": "sha256-aCHMeR/B0olT3aMqq1fliZy977XzbFGgQW2vclBko9U=",
+    "version": "7.4-rc7",
+    "hash": "sha256-n/IUUfjc1rSS4NJq79mpoj8sygz6qtpVTRj+1uy67gg=",
     "tagrel": 1
   },
   "config": {
-    "rev": "af447515c8989b02d1544c76bb1cdfdbe09a0946",
-    "hash": "sha256-B40E23fWVTJQi5kV1LpXDhKY/fJvn8WennmnDlLdEOA="
+    "rev": "3dea0c3ce895717d8600e45df47149a2ccea2fc9",
+    "hash": "sha256-ZtNGNFxf2uJkOmi8frcUijipjk1fwrEl4OZ+3mTPcik="
   },
   "patches": {
-    "rev": "60397cf2e2c4ea91f97213d9afaa78f9d76c5505",
-    "hash": "sha256-gIfHNIYD2v45l0Mf7N7Zh45j2LSA78IGYLCqD9ehSDo="
+    "rev": "480bdf0963965cc6c8df0b3fde93878b80d49a73",
+    "hash": "sha256-VKflCEa+H+q0W3NN6LhswwPRUGaEP3fLW7wbqsYg0is="
   },
   "zfs": {
     "rev": "ee9e4c47d2e1693b5c74ddceda8b528be3870b73",
