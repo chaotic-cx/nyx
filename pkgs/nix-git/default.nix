@@ -27,52 +27,81 @@ let
     }
   );
 
-  addFixes = _finalScope: prevScope: {
-    boost = boost193;
-
-    nix-expr = prevScope.nix-expr.overrideAttrs (prevAttrs: {
-      nativeBuildInputs = (prevAttrs.nativeBuildInputs or [ ]) ++ [
-        final.pkg-config
-        final.re2c
-      ];
-      buildInputs = (prevAttrs.buildInputs or [ ]) ++ [ final.sqlite ];
-    });
-
-    # nix-util's meson.build requires libzstd but nixpkgs doesn't include it
-    nix-util = prevScope.nix-util.overrideAttrs (prevAttrs: {
-      nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ final.pkg-config ];
-      buildInputs = prevAttrs.buildInputs ++ [ final.zstd ];
-    });
-
-    # nix-util-tests also requires libzstd
-    nix-util-tests = prevScope.nix-util-tests.overrideAttrs (prevAttrs: {
-      nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ final.pkg-config ];
-      buildInputs = prevAttrs.buildInputs ++ [ final.zstd ];
-    });
-
-    nix-store-tests = prevScope.nix-store-tests.overrideAttrs (prevAttrs: {
-      # I guess the "optionalString" in the derivation is missing a NOT in the predicate
-      passthru = prevAttrs.passthru // {
-        tests = prevAttrs.passthru.tests // {
-          run = prevAttrs.passthru.tests.run.overrideAttrs (testPrevAttrs: {
-            buildCommand = ''
-              export HOME="$PWD/home-dir"
-              mkdir -p "$HOME"
-            ''
-            + testPrevAttrs.buildCommand;
-          });
-        };
-      };
-    });
-
-    # Upstream Nix removed src/perl in commit 2c26a23a (PR #15783):
-    # 1. nix-serve is deprecated, and Hydra CI was the only active user of Perl bindings
-    # 2. Perl bindings have been moved to the Hydra repo, no longer part of Nix core
-    # 3. Override this component as an empty package to avoid build errors with latest Nix git
-    nix-perl-bindings = final.runCommand "nix-perl-bindings-disabled" { } ''
-      mkdir -p $out
-    '';
+  # nixpkgs' vendored packaging predates this revision: lib*-c rejects
+  # plugin-c-api, while nix-cli links their .a archives through pkg-config.
+  buildStaticArchives = prevAttrs: {
+    mesonFlags = [
+      "-Ddefault_library=both"
+    ]
+    ++ builtins.filter (flag: !(final.lib.hasPrefix "-Dplugin-c-api=" flag)) (
+      prevAttrs.mesonFlags or [ ]
+    );
   };
+
+  # nix-cli statically links these six archives; nix-cmd-c is not among them.
+  cApiLibraries = [
+    "nix-util-c"
+    "nix-store-c"
+    "nix-fetchers-c"
+    "nix-expr-c"
+    "nix-flake-c"
+    "nix-main-c"
+  ];
+
+  addFixes =
+    _finalScope: prevScope:
+    (builtins.listToAttrs (
+      map (name: {
+        inherit name;
+        value = prevScope.${name}.overrideAttrs buildStaticArchives;
+      }) cApiLibraries
+    ))
+    // {
+      boost = boost193;
+
+      nix-expr = prevScope.nix-expr.overrideAttrs (prevAttrs: {
+        nativeBuildInputs = (prevAttrs.nativeBuildInputs or [ ]) ++ [
+          final.pkg-config
+          final.re2c
+        ];
+        buildInputs = (prevAttrs.buildInputs or [ ]) ++ [ final.sqlite ];
+      });
+
+      # nix-util's meson.build requires libzstd but nixpkgs doesn't include it
+      nix-util = prevScope.nix-util.overrideAttrs (prevAttrs: {
+        nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ final.pkg-config ];
+        buildInputs = prevAttrs.buildInputs ++ [ final.zstd ];
+      });
+
+      # nix-util-tests also requires libzstd
+      nix-util-tests = prevScope.nix-util-tests.overrideAttrs (prevAttrs: {
+        nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ final.pkg-config ];
+        buildInputs = prevAttrs.buildInputs ++ [ final.zstd ];
+      });
+
+      nix-store-tests = prevScope.nix-store-tests.overrideAttrs (prevAttrs: {
+        # I guess the "optionalString" in the derivation is missing a NOT in the predicate
+        passthru = prevAttrs.passthru // {
+          tests = prevAttrs.passthru.tests // {
+            run = prevAttrs.passthru.tests.run.overrideAttrs (testPrevAttrs: {
+              buildCommand = ''
+                export HOME="$PWD/home-dir"
+                mkdir -p "$HOME"
+              ''
+              + testPrevAttrs.buildCommand;
+            });
+          };
+        };
+      });
+
+      # Upstream Nix removed src/perl in commit 2c26a23a (PR #15783):
+      # 1. nix-serve is deprecated, and Hydra CI was the only active user of Perl bindings
+      # 2. Perl bindings have been moved to the Hydra repo, no longer part of Nix core
+      # 3. Override this component as an empty package to avoid build errors with latest Nix git
+      nix-perl-bindings = final.runCommand "nix-perl-bindings-disabled" { } ''
+        mkdir -p $out
+      '';
+    };
 
   nixComponents_git =
     (final.nixDependencies.callPackage
