@@ -1,7 +1,7 @@
 {
-  "version": "unstable-20261025140759-69958c6",
-  "rev": "69958c625163649b69e27d0a6fb5a3edd596a467",
-  "hash": "sha256-5M3fR20KcHo2YjrQRKf9geVYh37yrlWZ55XWXecAn1k=",
+  "version": "unstable-20261214091702-4819d87",
+  "rev": "4819d8796f7b7b7dcb92dc9085c32e0d867bf7bb",
+  "hash": "sha256-ASoPfU7pho5bpO7LkjufnDqVVlgGpt3gqdza5rtp/Hk=",
   "cargoHash": "sha256-n2HbZZWDC5gDU9iyUqbbrto9sa3sTLTZSKvzdDb98A0=",
-  "lastModified": "1792937279"
+  "lastModified": "1797239822"
 }
