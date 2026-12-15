@@ -28,6 +28,8 @@ gitOverride {
   };
   ref = "dev";
 
+  cargoDepsOverride = genAttrs: genAttrs // { inherit (prev.telegram-desktop.unwrapped) cargoRoot; };
+
   postOverride =
     prevAttrs:
     let
