@@ -1,12 +1,12 @@
 {
-  "firefox-unwrapped_nightly" = "/nix/store/lql59cc5wahwg5wfdhg607kxhsfwl8jm-firefox-nightly-unwrapped-164.0a1-20261214095740-6fef626";
-  "firefox_nightly" = "/nix/store/mz04czxv15h38y5r4lndrhnibjfzyqyf-firefox-nightly-164.0a1-20261214095740-6fef626";
+  "firefox-unwrapped_nightly" = "/nix/store/syz5rcqnfm13pjwdwjk0ll9l7j05ysh5-firefox-nightly-unwrapped-164.0a1-20261214095740-6fef626";
+  "firefox_nightly" = "/nix/store/xs7cabqwmi6fclqh48mgfsyy4x5al262-firefox-nightly-164.0a1-20261214095740-6fef626";
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/b2yrvszi8jxfvznh4nzhdlyrsgw2afy8-acer-wmi-battery-x86_64-unknown-linux-gnu-7.3.8-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/ib3awbhaxbsfvf9g3qp1l0cyhjjzkkz6-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
   "linuxPackages_cachyos.aws-neuronx" = "/nix/store/brrv47x1753iangi1dwdcwsm6338yjp6-aws-neuronx-2.31.8.0-7.3.8-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.bcachefs" = "/nix/store/bma5q3gdrb0057qncybgzkjpkha02q4n-bcachefs-x86_64-unknown-linux-gnu-7.3.8-1.39.7";
   "linuxPackages_cachyos.bcc" = "/nix/store/75hdcqwsn34bkyjm8h0fd7fvz0hcn56m-bcc-0.37.0-x86_64-unknown-linux-gnu";
-  "linuxPackages_cachyos.bpftrace" = "/nix/store/wgh18cfp44xr9b53zcib1321vzhy5g4y-bpftrace-x86_64-unknown-linux-gnu-0.27.1";
+  "linuxPackages_cachyos.bpftrace" = "/nix/store/2y5lss5a4ahzhjrvyk23iff4z6qmc31s-bpftrace-x86_64-unknown-linux-gnu-0.27.1";
   "linuxPackages_cachyos.chipsec" = "/nix/store/b767726zsnqcx2w8a6b3vf3ksakyl58z-chipsec-1.13.20-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.corefreq" = "/nix/store/ccwv1yhb937ycznam9lv76rpa7ms4y2m-corefreq-x86_64-unknown-linux-gnu-2.1.2";
   "linuxPackages_cachyos.dddvb" = "/nix/store/r4w0qvxvlsf358hgg9h0m9yf7pbar5a3-dddvb-x86_64-unknown-linux-gnu-0.9.42";
@@ -19,7 +19,7 @@
   "linuxPackages_cachyos.evdi" = "/nix/store/aglixlbw0y86r3dk6ps7gx9ankb6l8sc-evdi-x86_64-unknown-linux-gnu-1.15.1";
   "linuxPackages_cachyos.hyperv-daemons" = "/nix/store/fj9sw9n6qqp0bdc8sxb01ars7al0xmkg-hyperv-daemons-x86_64-unknown-linux-gnu-7.3.8-bin";
   "linuxPackages_cachyos.linux-gpib" = "/nix/store/a2zqvvybd2m2hvasvgjr5nj89fbznj8c-linux-gpib-kernel-x86_64-unknown-linux-gnu-4.3.7";
-  "linuxPackages_cachyos.mm-tools" = "/nix/store/bhn8yyvqxn1nhlx2ryakllfp3zk69xf1-mm-tools-x86_64-unknown-linux-gnu-6.18.67";
+  "linuxPackages_cachyos.mm-tools" = "/nix/store/bxav8zls7bphd07swdx0m71i65blzsgy-mm-tools-x86_64-unknown-linux-gnu-6.18.68";
   "linuxPackages_cachyos.mwprocapture" = "/nix/store/jxkb3p2gbw49mkv7nh2cpx6bck8mp5q3-mwprocapture-x86_64-unknown-linux-gnu-1.3.4458-7.3.8";
   "linuxPackages_cachyos.netatop" = "/nix/store/9m6fp8b8fx3m7acriy1bxldprl0rjyhi-netatop-7.3.8-3.2.2-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.nvidia_x11_beta_open" = "/nix/store/jrm5fq632k1yfnyanl14sdi18hwiwhd3-nvidia-open-x86_64-unknown-linux-gnu-595.45.04-7.3.8";
@@ -44,7 +44,7 @@
   "linuxPackages_cachyos.virtualboxGuestAdditions" = "/nix/store/4jp9830yaygm7yj22qr5waz3jdi0vvn2-VirtualBox-GuestAdditions-x86_64-unknown-linux-gnu-7.2.22-7.3.8";
   "linuxPackages_cachyos.vmm_clock" = "/nix/store/aay3yjg3fxxfl7wglvgqp3rlnq3hljwd-vmm_clock-x86_64-unknown-linux-gnu-0.2.1";
   "linuxPackages_cachyos.vmware" = "/nix/store/x1k1m6j2gp7swicpaid8xjaybbdgai1a-vmware-modules-x86_64-unknown-linux-gnu-workstation-25h2-20251015-7.3.8";
-  "linuxPackages_cachyos.x86_energy_perf_policy" = "/nix/store/1b8qaq85a827cbb68vp6fsgr8vy2vdql-x86_energy_perf_policy-x86_64-unknown-linux-gnu-7.3.8";
+  "linuxPackages_cachyos.x86_energy_perf_policy" = "/nix/store/jhd0sp3cz5krb023srm9q447gcg36rwl-x86_energy_perf_policy-x86_64-unknown-linux-gnu-7.3.9";
   "linuxPackages_cachyos.yt6801" = "/nix/store/6i064szxy46g96nrx54w50yw62qnasf0-yt6801-x86_64-unknown-linux-gnu-1.0.30-20250430";
   "linuxPackages_cachyos.zenpower" = "/nix/store/fp5w22lv6msngc4qmmzm0lf6s8a1iy1j-zenpower5-x86_64-unknown-linux-gnu-0.5.0-unstable-2026-01-07";
   "linuxPackages_cachyos-gcc.acer-wmi-battery" = "/nix/store/0rql3brii95317f4s21hslf77lflmakw-acer-wmi-battery-7.3.8-0.1.0-unstable-2025-04-24";
