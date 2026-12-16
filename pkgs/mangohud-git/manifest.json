@@ -1,7 +1,7 @@
 {
-  "version": "unstable-20261211105620-9977416",
-  "rev": "9977416f8c48e57a46a9e2891df6bee5a9149797",
-  "hash": "sha256-0fYefenIaGKGl1YDOnGpdr4slRGQkEncDfh/d3aJ4Q4=",
+  "version": "unstable-20261215171517-86674f3",
+  "rev": "86674f3125192ad8c114f4067d4f6a5a39cadf91",
+  "hash": "sha256-dl2DHAlREsh/BH1QZR0uRqRz4/jh6FFwzLTxpBqURVQ=",
   "subprojects": {
     "basu": {
       "directory": "basu",
