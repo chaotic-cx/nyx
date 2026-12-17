@@ -27,9 +27,16 @@ gitOverride {
 
   postOverride = prevAttrs: {
     patches =
-      (builtins.filter (p: !prev.lib.hasSuffix "load-configuration-from-etc.patch" (toString p)) (
-        prevAttrs.patches or [ ]
-      ))
+      # Upstream sway now ships circular-scroll support; the stale
+      # nixpkgs patch fails to apply against current master.
+      (builtins.filter
+        (p: !prev.lib.hasSuffix "handle-libinput-config-scroll-circular.patch" (toString p))
+        (
+          builtins.filter (p: !prev.lib.hasSuffix "load-configuration-from-etc.patch" (toString p)) (
+            prevAttrs.patches or [ ]
+          )
+        )
+      )
       # Adapted patch for NIX_SYSCONFDIR fallback
       ++ [ ./load-configuration-from-etc.patch ];
   };
