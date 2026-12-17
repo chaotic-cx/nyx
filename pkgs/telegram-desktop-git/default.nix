@@ -30,34 +30,22 @@ gitOverride {
 
   cargoDepsOverride = genAttrs: genAttrs // { inherit (prev.telegram-desktop.unwrapped) cargoRoot; };
 
-  postOverride =
-    prevAttrs:
-    let
-      edgesType = "Iv${"::"}Markdown${"::"}MarkdownArticleBubbleEdges";
-    in
-    {
-      postPatch = (prevAttrs.postPatch or "") + ''
-        substituteInPlace Telegram/SourceFiles/history/view/history_view_message.cpp \
-          --replace-fail \
-          '${"\t"}const auto bubble = drawBubble();${"\n"}${"\t"}return {' \
-          '${"\t"}const auto bubble = drawBubble();${"\n"}${"\t"}return ${edgesType}{'
-      '';
-
-      # AssertIsDebug() is only available in _DEBUG builds, define it away
-      env = (prevAttrs.env or { }) // {
-        NIX_CFLAGS_COMPILE = (prevAttrs.env.NIX_CFLAGS_COMPILE or "") + " -DAssertIsDebug(...)=;";
-      };
-
-      buildInputs =
-        prevAttrs.buildInputs
-        ++ (with final; [
-          tde2e_git
-          tlottie_git
-          wallet-engine_git
-
-          minizip
-          pango
-          libsysprof-capture
-        ]);
+  postOverride = prevAttrs: {
+    # AssertIsDebug() is only available in _DEBUG builds, define it away
+    env = (prevAttrs.env or { }) // {
+      NIX_CFLAGS_COMPILE = (prevAttrs.env.NIX_CFLAGS_COMPILE or "") + " -DAssertIsDebug(...)=;";
     };
+
+    buildInputs =
+      prevAttrs.buildInputs
+      ++ (with final; [
+        tde2e_git
+        tlottie_git
+        wallet-engine_git
+
+        minizip
+        pango
+        libsysprof-capture
+      ]);
+  };
 }
