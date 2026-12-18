@@ -22,6 +22,9 @@ rustPlatform.buildRustPackage {
 
   nativeBuildInputs = [ pkg-config ];
 
+  # nixpkgs forces AWS_LC_SYS_USE_SYSTEM without providing a system AWS-LC.
+  dontCargoUseSystemLibs = true;
+
   cargoBuildFlags = [
     "--package"
     "jscpd"
