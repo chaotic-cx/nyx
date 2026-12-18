@@ -14,6 +14,19 @@ let
   manifest = lib.importJSON ./manifest.json;
   inherit (manifest) pkgVersion modDirVersion;
 
+  # Nixpkgs' legacy_580 lags CachyOS's signed module; NVIDIA requires exact version parity.
+  nixpkgsLegacy580 = linuxPackages.nvidiaPackages.legacy_580;
+  legacy580Userspace = linuxPackages.nvidiaPackages.mkDriver {
+    inherit (nixpkgsLegacy580)
+      settingsVersion
+      persistencedVersion
+      ;
+    version = manifest.nvidia580Version;
+    sha256_64bit = manifest.nvidia580UserspaceHash;
+    settingsSha256 = nixpkgsLegacy580.settings.src.outputHash;
+    persistencedSha256 = nixpkgsLegacy580.persistenced.src.outputHash;
+  };
+
   repo = "https://mirror.cachyos.org/repo/x86_64/cachyos";
   sources = lib.mapAttrs (
     _packageName: pin:
@@ -111,16 +124,12 @@ let
               open = modulePackage "nvidia-open" manifest.nvidiaOpenVersion lib.licenses.mit;
             };
           });
-      legacy_580 =
-        (matchVersion "Nixpkgs' linuxPackages.nvidiaPackages.legacy_580" manifest.nvidia580Version
-          linuxPackages.nvidiaPackages.legacy_580
-        ).overrideAttrs
-          (old: {
-            passthru = old.passthru // {
-              mod = modulePackage "nvidia-580xx" manifest.nvidia580Version lib.licenses.unfree;
-              open = null;
-            };
-          });
+      legacy_580 = legacy580Userspace.overrideAttrs (old: {
+        passthru = old.passthru // {
+          mod = modulePackage "nvidia-580xx" manifest.nvidia580Version lib.licenses.unfree;
+          open = null;
+        };
+      });
     in
     {
       inherit production legacy_580;

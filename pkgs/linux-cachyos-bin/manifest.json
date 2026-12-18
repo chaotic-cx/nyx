@@ -4,6 +4,7 @@
   "modDirVersion": "7.3.9-1-cachyos-eac",
   "nvidiaOpenVersion": "620.85.02",
   "nvidia580Version": "580.196.11",
+  "nvidia580UserspaceHash": "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=",
   "zfsVersion": "2.4.5",
   "source": {
     "tag": "cachyos-7.3.9-1",

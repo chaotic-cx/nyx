@@ -100,18 +100,27 @@ nvidia_open=$(module_version nvidia-open nvidia)
 nvidia_580=$(module_version nvidia-580xx nvidia)
 zfs=$(module_version zfs zfs)
 
+# The signed 580xx module version may be newer than Nixpkgs' userspace.
+nvidia_580_version="${nvidia_580%%-*}"
+nvidia_580_userspace_hash=$(
+  nix-prefetch-url --type sha256 \
+    "https://us.download.nvidia.com/XFree86/Linux-x86_64/$nvidia_580_version/NVIDIA-Linux-x86_64-$nvidia_580_version.run" |
+    xargs nix-hash --to-sri --type sha256
+)
+
 jq -n \
   --arg version "$version" \
   --arg pkgVersion "$pkg_version" \
   --arg modDirVersion "$mod_dir_version" \
   --arg nvidiaOpenVersion "${nvidia_open%%-*}" \
-  --arg nvidia580Version "${nvidia_580%%-*}" \
+  --arg nvidia580Version "$nvidia_580_version" \
+  --arg nvidia580UserspaceHash "$nvidia_580_userspace_hash" \
   --arg zfsVersion "${zfs%%-*}" \
   --arg tag "$source_tag" \
   --arg hash "$source_hash" \
   --slurpfile pins "$work/packages.json" '
-  {$version, $pkgVersion, $modDirVersion, $nvidiaOpenVersion, $nvidia580Version, $zfsVersion,
-   source: {$tag, $hash}, packages: $pins[0]}
+  {$version, $pkgVersion, $modDirVersion, $nvidiaOpenVersion, $nvidia580Version,
+   $nvidia580UserspaceHash, $zfsVersion, source: {$tag, $hash}, packages: $pins[0]}
 ' >"$work/manifest.json"
 if cmp -s "$work/config" "$package_dir/config" && cmp -s "$work/manifest.json" "$manifest"; then
   exit 0
