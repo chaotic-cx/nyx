@@ -1,5 +1,4 @@
 {
-  "jovian-chaotic.linux" = "/nix/store/ns2ygw14cq4r24xaav41j4yh70f0zhbq-linux-7.3.8-valve1";
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/4fgz1sip0rlv19dvi92dqv15zin3bl95-acer-wmi-battery-x86_64-unknown-linux-gnu-7.3.9-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/2ahpqrfqnllcp0zc7h6dl7d2aaklyfz0-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
   "linuxPackages_cachyos.aws-neuronx" = "/nix/store/5zyq8xh74ckk4d1r2fbp6p43k0a8i4m5-aws-neuronx-2.31.8.0-7.3.9-x86_64-unknown-linux-gnu";
