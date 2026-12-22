@@ -1,12 +1,19 @@
+# Loaded with callOverride instead of callPackage, which would replace the kernel's own
+# `override` (NixOS calls it with `features`) by one that re-enters this file.
 {
-  lib,
-  fetchurl,
-  linux_latest,
-  linux_testing,
-  callPackage,
+  final,
   channel ? "stable",
+  ...
 }:
 let
+  inherit (final)
+    lib
+    fetchurl
+    linux_latest
+    linux_testing
+    callPackage
+    ;
+
   channels = {
     stable = {
       attrName = "linux_libre";
