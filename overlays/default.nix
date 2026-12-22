@@ -306,8 +306,14 @@ in
     if isCachyosRCLatest then cachyosPackages.cachyos-rc else cachyosPackages.cachyos-lto;
   linuxPackages_cachyos-rt-bore = cachyosPackages.cachyos-rt-bore;
   linuxPackages_cachyos-lts = cachyosPackages.cachyos-lts;
-  linuxPackages_libre = final.linuxKernel.packagesFor final.linux_libre;
-  linuxPackages_libre-rc = final.linuxKernel.packagesFor final.linux_libre-rc;
+  linuxPackages_libre = final.linuxKernel.packagesFor final.linux_libre // {
+    recurseForDerivations = false;
+    _description = "Kernel and modules for Linux Libre";
+  };
+  linuxPackages_libre-rc = final.linuxKernel.packagesFor final.linux_libre-rc // {
+    recurseForDerivations = false;
+    _description = "Kernel and modules for Linux Libre (RC)";
+  };
 
   luxtorpeda = renamed "luxtorpeda" "luxtorpeda-bin_edge";
 
