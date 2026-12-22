@@ -106,7 +106,7 @@ let
 
   # Old rc directories stay on the linux-libre server after the final release,
   # so the rc flavor falls back to stable once stable reaches the rc's base version.
-  libreRcKernel = final.callPackage ../pkgs/linux-libre { channel = "rc"; };
+  libreRcKernel = callOverride ../pkgs/linux-libre { channel = "rc"; };
   isLibreRcLatest = final.lib.versionOlder final.linux_libre.version (
     builtins.head (final.lib.splitString "-rc" libreRcKernel.version)
   );
@@ -280,7 +280,7 @@ in
   linux_cachyos-rc = cachyosPackages.cachyos-rc.kernel;
   linux_cachyos-lts = cachyosPackages.cachyos-lts.kernel;
   linux_cachyos-rt-bore = cachyosPackages.cachyos-rt-bore.kernel;
-  linux_libre = final.callPackage ../pkgs/linux-libre { };
+  linux_libre = callOverride ../pkgs/linux-libre { };
   # Falling back to stable must not lose the rc updater, or the next rc would never be picked up.
   linux_libre-rc =
     if isLibreRcLatest then
