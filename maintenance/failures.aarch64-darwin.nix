@@ -1,11 +1,11 @@
 {
   "appmenu-gtk3-module" = "skip";
-  "firedragon-bin" = "/nix/store/vp68ajvbbdlmnyr05b0194i2fw3v42mk-firedragon-bin-13.13.2";
-  "firedragon-catppuccin-bin" = "/nix/store/m5fh9wi4xaz5b9d5ayzx8kwdfs65m3nz-firedragon-catppuccin-bin-13.13.2";
-  "mesa_git" = "/nix/store/pr9y9w0xfwidlvnk0bjr9ipzbyvmz2qc-mesa-604f5f";
-  "telegram-desktop-unwrapped_git" = "/nix/store/b60pdhnliaplb48spfz1sh36i4f9z55f-telegram-desktop-unwrapped-unstable-20261009055557-3a15bf1";
-  "telegram-desktop_git" = "/nix/store/8w6dk1c5b4z8kd9x71y67p1vp7wkd3qj-telegram-desktop-unstable-20261009055557-3a15bf1";
-  "vulkanPackages_latest.vulkan-tools" = "/nix/store/9vqp0i2qln45sfi4q6pj5j5svvfb7g7s-vulkan-tools-1.4.356";
-  "wallet-engine_git" = "/nix/store/ap4n6dk49lld725bl4z0zpnam7lr3mbb-wallet-engine-unstable-20261002140110-e59e0d8";
+  "firedragon-bin" = "/nix/store/8mxlfpriypl3nz1gi3cj2gvc9rq7ciar-firedragon-bin-13.15.2";
+  "firedragon-catppuccin-bin" = "/nix/store/26r459pdiyn52a79rq7k77b2dq4l4xfv-firedragon-catppuccin-bin-13.15.2";
+  "mesa_git" = "/nix/store/18r62svmjs0yr7hzjxp5zyqaxmkrmpbr-mesa-2cbc51";
+  "wallet-engine_git" = "/nix/store/ailqcgfrg9vxd82f6jka99y6mm7wy008-wallet-engine-unstable-20261002140110-e59e0d8";
+  "telegram-desktop-unwrapped_git" = "/nix/store/r453jcr2am611hyabfxxr0cqalkh6kz5-telegram-desktop-unwrapped-unstable-20261212154624-dfb6fee";
+  "telegram-desktop_git" = "/nix/store/z2q8c331132yslj74n29r504v0bvf2v6-telegram-desktop-unstable-20261212154624-dfb6fee";
+  "vulkanPackages_latest.vulkan-tools" = "/nix/store/2pnv6rjns4cnv7gsshhv044r34zq8myv-vulkan-tools-1.4.356";
   "zed-editor-fhs_git" = "skip";
 }
