@@ -104,6 +104,13 @@ let
   cachyosDrvDropUpdateScript = drv: if isCachyosSupported then drvDropUpdateScript drv else drv;
   isCachyosRCLatest = final.lib.versionOlder cachyosPackages.cachyos-gcc.kernel.version cachyosPackages.cachyos-rc.kernel.version;
 
+  # Old rc directories stay on the linux-libre server after the final release,
+  # so the rc flavor falls back to stable once stable reaches the rc's base version.
+  libreRcKernel = final.callPackage ../pkgs/linux-libre { channel = "rc"; };
+  isLibreRcLatest = final.lib.versionOlder final.linux_libre.version (
+    builtins.head (final.lib.splitString "-rc" libreRcKernel.version)
+  );
+
   # Microarch stuff
   makeMicroarchPkgs = import ../shared/make-microarch.nix {
     inherit
@@ -274,7 +281,16 @@ in
   linux_cachyos-lts = cachyosPackages.cachyos-lts.kernel;
   linux_cachyos-rt-bore = cachyosPackages.cachyos-rt-bore.kernel;
   linux_libre = final.callPackage ../pkgs/linux-libre { };
-  linux_libre-rc = final.callPackage ../pkgs/linux-libre { channel = "rc"; };
+  # Falling back to stable must not lose the rc updater, or the next rc would never be picked up.
+  linux_libre-rc =
+    if isLibreRcLatest then
+      libreRcKernel
+    else
+      final.linux_libre.overrideAttrs (prevAttrs: {
+        passthru = prevAttrs.passthru // {
+          inherit (libreRcKernel) updateScript;
+        };
+      });
 
   linuxPackages_cachyos = cachyosPackages.cachyos-lto;
   linuxPackages_cachyos-eac-bin = cachyosBinPackages;
