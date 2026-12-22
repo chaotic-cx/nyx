@@ -9,6 +9,9 @@
   gnupg,
   jq,
   nix,
+  attrName,
+  manifestFile,
+  tagPattern,
 }:
 let
   path = lib.makeBinPath [
@@ -22,7 +25,7 @@ let
     nix
   ];
 in
-writeShellScript "update-linux-libre" ''
+writeShellScript "update-${attrName}" ''
   set -euo pipefail
   PATH=${path}
 
@@ -31,7 +34,7 @@ writeShellScript "update-linux-libre" ''
     dryRun=true
   fi
 
-  manifest=pkgs/linux-libre/manifest.json
+  manifest=pkgs/linux-libre/${manifestFile}
   releases=https://linux-libre.fsfla.org/pub/linux-libre/releases
 
   # Primary key of "Freedo" (the linux-libre project),
@@ -40,10 +43,9 @@ writeShellScript "update-linux-libre" ''
 
   localTag=$(jq -r .tag "$manifest")
 
-  # Release candidates are named like 7.4-rc7-gnu and are skipped by the pattern.
   latestTag=$(
     curl -fsSL "$releases/" \
-      | grep -oP 'href="\K[0-9]+(\.[0-9]+)+-gnu[0-9]*(?=/")' \
+      | grep -oP 'href="\K${tagPattern}(?=/")' \
       | sort -V \
       | tail -n 1
   )
@@ -79,7 +81,7 @@ writeShellScript "update-linux-libre" ''
   latestHash=$(nix-hash --to-sri --type sha256 "$tarballBase16Hash")
 
   if [[ "$dryRun" == true ]]; then
-    echo "would update linux_libre: $localTag -> $latestTag ($latestHash)"
+    echo "would update ${attrName}: $localTag -> $latestTag ($latestHash)"
     exit 0
   fi
 
@@ -91,5 +93,5 @@ writeShellScript "update-linux-libre" ''
     "$manifest" > "$workDir/manifest.json"
   cp "$workDir/manifest.json" "$manifest"
 
-  git commit --only -m "linux_libre: $localTag -> $latestTag" -- "$manifest"
+  git commit --only -m "${attrName}: $localTag -> $latestTag" -- "$manifest"
 ''
