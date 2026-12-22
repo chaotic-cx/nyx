@@ -273,6 +273,7 @@ in
   linux_cachyos-rc = cachyosPackages.cachyos-rc.kernel;
   linux_cachyos-lts = cachyosPackages.cachyos-lts.kernel;
   linux_cachyos-rt-bore = cachyosPackages.cachyos-rt-bore.kernel;
+  linux_libre = final.callPackage ../pkgs/linux-libre { };
 
   linuxPackages_cachyos = cachyosPackages.cachyos-lto;
   linuxPackages_cachyos-eac-bin = cachyosBinPackages;
@@ -288,6 +289,7 @@ in
     if isCachyosRCLatest then cachyosPackages.cachyos-rc else cachyosPackages.cachyos-lto;
   linuxPackages_cachyos-rt-bore = cachyosPackages.cachyos-rt-bore;
   linuxPackages_cachyos-lts = cachyosPackages.cachyos-lts;
+  linuxPackages_libre = final.linuxKernel.packagesFor final.linux_libre;
 
   luxtorpeda = renamed "luxtorpeda" "luxtorpeda-bin_edge";
 
