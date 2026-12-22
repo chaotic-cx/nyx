@@ -3,19 +3,19 @@
   "suffix": "-cachyos",
   "_linux": "pkgver from config's PKGBUILD",
   "linux": {
-    "version": "7.3.10",
-    "hash": "sha256-uJTB8nqGmPVnmi4rkvXLpUdL5SjUURJX9+Cdvvg9l4o=",
+    "version": "7.4.0",
+    "hash": "sha256-t+ktqMBxenjr7zWHpjqyhfe07hOx2BL63NSfgNbOPAQ=",
     "tagrel": 1
   },
   "_config": "latest commit from https://github.com/CachyOS/linux-cachyos/commits/master/linux-cachyos",
   "config": {
-    "rev": "710dbc14993dfc7f4f643fa0b0bf270d0e792cd9",
-    "hash": "sha256-2XMOedhGuCNt6nJYNoueM0ur7/6SbWhJuyHf8BvQOI0="
+    "rev": "22b77e2059d460eaeb9759f32b612a5ba2efc8cd",
+    "hash": "sha256-tcd2C0kQ0v1uJzlFQyedL1QK8J8QoXWewXpe5DnIRQI="
   },
   "_patches": "latest commit from https://github.com/CachyOS/kernel-patches/commits/master/x.y",
   "patches": {
-    "rev": "540e50de0c18ee1572bc8c84cadea81559785fee",
-    "hash": "sha256-E1MrRQmCp7fdYKNKnBOfvRoi4hkiejP9JZACflCPDsM="
+    "rev": "54512f714f1a14813933fa7d3974fa47d09783ca",
+    "hash": "sha256-+/aXqpU49PzSgkT+Nm48CTqhqV0YGrRAwyqYUUJ2vRo="
   },
   "_zfs": "search for `git+https://github.com/cachyos/zfs.git` in config's PKGBUILD",
   "zfs": {
