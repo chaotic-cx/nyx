@@ -6,6 +6,7 @@
   coreutils,
   curl,
   diffutils,
+  findutils,
   gawk,
   git,
   gnutar,
@@ -19,6 +20,7 @@ let
     coreutils
     curl
     diffutils
+    findutils
     gawk
     git
     gnutar

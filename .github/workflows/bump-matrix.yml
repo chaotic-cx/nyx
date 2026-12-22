@@ -51,6 +51,7 @@ jobs:
     needs: prepare-bump-matrix
     strategy:
       fail-fast: false # Ensure one package group failing doesn't cancel all other bumps
+      max-parallel: 12
       matrix:
         packages: ${{ fromJson(needs.prepare-bump-matrix.outputs.matrix) }}
 

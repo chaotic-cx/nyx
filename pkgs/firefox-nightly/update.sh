@@ -10,7 +10,7 @@ die() {
   exit 1
 }
 
-fetch_json() {
+fetch_url() {
   curl \
     --fail \
     --silent \
@@ -97,7 +97,7 @@ validate_build_id "manifest buildId" "${local_build_id}"
 validate_sha256 "manifest hash" "${local_hash}"
 
 buildhub_json=$(
-  fetch_json \
+  fetch_url \
     -H 'Content-Type: application/json' \
     --data-binary '{
       "size": 1,
@@ -167,7 +167,7 @@ validate_build_id "Buildhub build ID" "${latest_build_id}"
 validate_revision "Buildhub Mercurial revision" "${latest_hg_rev}"
 
 pushlog_json=$(
-  fetch_json "${hg_repo}/json-pushes?changeset=${latest_hg_rev}&version=2"
+  fetch_url "${hg_repo}/json-pushes?changeset=${latest_hg_rev}&version=2"
 )
 
 latest_rev=$(
@@ -213,17 +213,30 @@ fi
 latest_hash="${local_hash}"
 
 tmp_manifest=""
+tmp_source=""
 
 cleanup() {
   if [[ -n "${tmp_manifest}" ]]; then
     rm -f -- "${tmp_manifest}"
+  fi
+  if [[ -n "${tmp_source}" ]]; then
+    rm -f -- "${tmp_source}"
   fi
 }
 
 trap cleanup EXIT
 
 if [[ "${local_rev}" != "${latest_rev}" ]]; then
-  latest_url="https://github.com/${github_repo}/archive/${latest_rev}.tar.gz"
+  latest_url="https://codeload.github.com/${github_repo}/tar.gz/${latest_rev}"
+  github_auth=()
+  if [[ -n "${GH_TOKEN:-}" ]]; then
+    github_auth=(-H "Authorization: Bearer ${GH_TOKEN}")
+  elif [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    github_auth=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
+  fi
+
+  tmp_source=$(mktemp)
+  fetch_url "${github_auth[@]}" "${latest_url}" --output "${tmp_source}"
 
   latest_hash=$(
     nix --extra-experimental-features nix-command \
@@ -231,7 +244,7 @@ if [[ "${local_rev}" != "${latest_rev}" ]]; then
       --json \
       --hash-type sha256 \
       --unpack \
-      "${latest_url}" |
+      "file://${tmp_source}" |
       json_field '.hash'
   )
 

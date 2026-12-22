@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit (finalAttrs) pname;
     nyxKey = "wallet-engine-bindgen_git";
     manifestPath = "pkgs/wallet-engine-bindgen-git/manifest.json";
-    fetchLatestRev = callPackage ../../shared/github-rev-fetcher.nix { } "dev" finalAttrs.src;
+    fetchLatestRev = callPackage ../../shared/github-rev-fetcher.nix { } "master" finalAttrs.src;
     gitUrl = finalAttrs.src.gitRepoUrl;
     hasCargo = true;
   };

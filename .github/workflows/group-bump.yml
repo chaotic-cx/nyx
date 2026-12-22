@@ -18,7 +18,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: group-bump-${{ inputs.bumpWhat }}
+  group: group-bump-${{ fromJSON(inputs.bumpWhat)[0] }}
   cancel-in-progress: true
 
 jobs:
