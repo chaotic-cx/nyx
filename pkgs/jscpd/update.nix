@@ -31,8 +31,17 @@ writeShellScript "update-jscpd" ''
 
   srcJson=pkgs/jscpd/manifest.json
 
+  AUTH_HEADER=()
+  if [ -n "''${GITHUB_TOKEN:-}" ]; then
+    AUTH_HEADER=(-H "Authorization: Bearer $GITHUB_TOKEN")
+  elif [ -n "''${GH_TOKEN:-}" ]; then
+    AUTH_HEADER=(-H "Authorization: Bearer $GH_TOKEN")
+  fi
+
   localVersion=$(jq -r .version "$srcJson")
-  latestTag=$(curl -s https://api.github.com/repos/kucherenko/jscpd/releases/latest | jq .tag_name -r)
+  latestTag=$(curl -fsS \
+    "''${AUTH_HEADER[@]}" \
+    https://api.github.com/repos/kucherenko/jscpd/releases/latest | jq .tag_name -r)
 
   [ "v$localVersion" == "$latestTag" ] && exit 0
 
