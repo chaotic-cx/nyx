@@ -71,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.knotifications
     kdePackages.kparts
     kdePackages.kcolorscheme
+    kdePackages.plasma-activities
+    kdePackages.purpose
   ];
 
   dontUseZigBuild = true;
