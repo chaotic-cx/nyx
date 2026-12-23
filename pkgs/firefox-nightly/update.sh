@@ -22,6 +22,39 @@ fetch_url() {
     "$@"
 }
 
+fetch_github_archive() {
+  local url="$1"
+  local output="$2"
+  shift 2
+  local header_file
+  local curl_status=0
+  local http_code
+  header_file=$(mktemp)
+
+  # Keep diagnostics to response headers so Authorization never enters logs.
+  fetch_url \
+    --dump-header "${header_file}" \
+    --output "${output}" \
+    "$@" \
+    "${url}" || curl_status=$?
+
+  if [[ ${curl_status} -eq 0 ]]; then
+    rm -f -- "${header_file}"
+    return 0
+  fi
+
+  http_code=$(
+    awk '/^HTTP\// { code = $2 } END { print code }' "${header_file}"
+  )
+  printf 'GitHub archive download failed (curl exit %s, HTTP %s): %s\n' \
+    "${curl_status}" "${http_code:-unknown}" "${url}" >&2
+  grep -iE \
+    '^(HTTP/|retry-after:|x-ratelimit-|x-github-request-id:|date:|server:|cf-ray:)' \
+    "${header_file}" >&2 || true
+  rm -f -- "${header_file}"
+  return "${curl_status}"
+}
+
 json_field() {
   jq -er "$1"
 }
@@ -236,7 +269,7 @@ if [[ "${local_rev}" != "${latest_rev}" ]]; then
   fi
 
   tmp_source=$(mktemp)
-  fetch_url "${github_auth[@]}" "${latest_url}" --output "${tmp_source}"
+  fetch_github_archive "${latest_url}" "${tmp_source}" "${github_auth[@]}"
 
   latest_hash=$(
     nix --extra-experimental-features nix-command \
