@@ -33,6 +33,7 @@ For an occasional flake-wide check when you suspect IFD, run `nix flake show --o
 
 - Prefer Bash for package updaters. Expose `passthru.updateScript` as a file built with `writeShellScript` so bump-all can run it with `bash ./result`.
 - Use `set -euo pipefail` and set `PATH` from the Nix-packaged tools the script needs. Fetch metadata from the source the package actually tracks. For prebuilt packages, prefer the package repository or archive.
+- Treat updater PATH as reproducibility-critical: include every external command in `makeBinPath`, and smoke-test the built script with `env PATH='' "$(command -v bash)" ./result`. This resolves Bash before clearing PATH; the updater then sets its own pinned PATH.
 - Every updater must commit the changes it makes before exiting successfully. Commit only the files it changed and follow the package's existing commit message convention. An up-to-date run should exit successfully without a commit.
 
 ## Keep changes simple
