@@ -2,9 +2,7 @@
   lib,
   coreutils,
   curl,
-  gawk,
   git,
-  gnugrep,
   jq,
   nix,
   writeShellScript,
@@ -14,9 +12,7 @@ let
   path = lib.makeBinPath [
     coreutils
     curl
-    gawk
     git
-    gnugrep
     jq
     nix
   ];
