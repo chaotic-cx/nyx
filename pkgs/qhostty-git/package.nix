@@ -68,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.kwindowsystem
     kdePackages.kglobalaccel
     kdePackages.kio
+    kdePackages.knotifications
+    kdePackages.kparts
     kdePackages.kcolorscheme
   ];
 
@@ -81,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "QHOSTTY_ZIG_SYSTEM_DIR" "${finalAttrs.deps}")
     (lib.cmakeFeature "QHOSTTY_GHOSTTY_OPTIMIZE" "ReleaseFast")
     (lib.cmakeFeature "QHOSTTY_GHOSTTY_CPU" "baseline")
+    (lib.cmakeFeature "QHOSTTY_QT_PLUGIN_DIR" kdePackages.qtbase.qtPluginPrefix)
     (lib.cmakeBool "BUILD_TESTING" false)
   ];
 
