@@ -48,8 +48,7 @@ jobs:
           set -e
           git config --global user.name 'Chaotic Github Actions'
           git config --global user.email 'actions@chaotic.cx'
-      - name: Update and Rebase
-        id: update
+      - name: Prepare update
         run: |
           set -euo pipefail
 
@@ -62,10 +61,26 @@ jobs:
           git checkout -b "$BRANCH_NAME"
 
           # Record the state of the branch before updates
-          START_COMMIT=$(git rev-parse HEAD)
+          echo "FIRST_PKG=${FIRST_PKG}" >> "$GITHUB_ENV"
+          echo "BRANCH_NAME=${BRANCH_NAME}" >> "$GITHUB_ENV"
+          echo "START_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+        env:
+          TARGETPKG: ${{ inputs.bumpWhat }}
+      - name: Update firefox-nightly
+        if: contains(fromJSON(inputs.bumpWhat), 'firefox-unwrapped_nightly')
+        run: |
+          set -euo pipefail
+          nix build ".#firefox-unwrapped_nightly.updateScript"
+          bash ./result
+        env:
+          GH_TOKEN: ${{ secrets.PAT_CHAOTIC }}
+      - name: Update and Rebase
+        id: update
+        run: |
+          set -euo pipefail
 
           # Loop through every package in the JSON array and run its update script
-          for PKG in $(echo "$TARGETPKG" | jq -r '.[]'); do
+          for PKG in $(echo "$TARGETPKG" | jq -r '.[] | select(. != "firefox-unwrapped_nightly")'); do
             echo "Running updateScript for $PKG..."
             nix build ".#${PKG}.updateScript"
             bash ./result
