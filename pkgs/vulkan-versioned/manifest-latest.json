@@ -5,9 +5,9 @@
     "hash": "sha256-bLw0gcjabn7gH1RNb3a6tnB7ZcBRK5vaHPypbBZt6Gw="
   },
   "glslang": {
-    "version": "1.4.352-unstable",
-    "rev": "d561f02e83fcbd13331dbd2750666c31bc7fc036",
-    "hash": "sha256-+1VfNKnvNXFZWuF7+FD9JA9vrHdF/KiIsa2RAiYwTWI="
+    "version": "nightly-unstable",
+    "rev": "3bd74a3775e0a65710cbc2d40e9e5e1fc9046342",
+    "hash": "sha256-hPGTYlyp7L7WkztUwu62S9HKGBDTMzIkfGhIkd1iO8A="
   },
   "SPIRV-Cross": {
     "version": "1.4.370.0",
@@ -15,14 +15,14 @@
     "hash": "sha256-8/WOPYXs63VE28TsJnymSrObMQtpg9blVLvvi6mQaes="
   },
   "SPIRV-Headers": {
-    "version": "1.4.352-unstable",
-    "rev": "fe44b2002bf7871e2e92fc001bc9f6e09f92194f",
-    "hash": "sha256-INsf983o0TARjf1D4q6cEFhBveByM9l64dVhxEypOMo="
+    "version": "nightly-unstable",
+    "rev": "7944ae8122329d77f6618b5984bd95335828eb1a",
+    "hash": "sha256-C0BPLKK6KiNaLaCDy3n+KreicozvauKP2hrPLFBcB/o="
   },
   "SPIRV-Tools": {
-    "version": "1.4.352-unstable",
-    "rev": "18b08af19b08515d5a1749adbdb05bc4369a57ed",
-    "hash": "sha256-tEbqXBuv5wFvODTETRor06Szj1LyCU/PEMgrY4/eEVE="
+    "version": "nightly-unstable",
+    "rev": "233e5476792e94b8db96db8e6680e3d543537e91",
+    "hash": "sha256-q6K8zK4Vnuk1hiK43ebQJhUYkxYSWhuEG54CBdBurGU="
   },
   "Vulkan-Headers": {
     "version": "1.4.372",
@@ -56,9 +56,9 @@
     "hash": "sha256-Im28WQmA8Ng4DdFn2qUTMZhRdAz+r7tX4pjRJhwlLAk="
   },
   "Vulkan-ValidationLayers": {
-    "version": "1.4.352",
-    "rev": "v#{version}",
-    "hash": "sha256-BSNUIGSybkAgMBM+mcrXxKQ/etS79gLNwWbOAlK401c=",
+    "version": "nightly",
+    "rev": "#{version}",
+    "hash": "sha256-1UsaeSnqoxVmlUQU1Tqt5LDQnZb8/cmfs7GbPWgHIcY=",
     "badTag": "snapshot-2025wk20"
   },
   "volk": {
