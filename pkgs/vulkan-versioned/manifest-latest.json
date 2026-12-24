@@ -51,9 +51,9 @@
     "hash": "sha256-6ZtPp6OqzzppmijIU1/77qcUvwCck/eMZOUh5pSwVc8="
   },
   "Vulkan-Utility-Libraries": {
-    "version": "1.4.356",
+    "version": "1.4.372",
     "rev": "v#{version}",
-    "hash": "sha256-To20WFEMluJNCOXDdOy3li0g0D4bKElkgmqMeYksHNY="
+    "hash": "sha256-Im28WQmA8Ng4DdFn2qUTMZhRdAz+r7tX4pjRJhwlLAk="
   },
   "Vulkan-ValidationLayers": {
     "version": "1.4.352",
