@@ -1,8 +1,8 @@
 {
   "_version": "Upstream Linux version, without the -gnu suffix",
-  "version": "7.3.10",
+  "version": "7.4",
   "_tag": "Name of the directory in https://linux-libre.fsfla.org/pub/linux-libre/releases/",
-  "tag": "7.3.10-gnu",
+  "tag": "7.4-gnu",
   "_hash": "SRI hash of linux-libre-<tag>.tar.xz",
-  "hash": "sha256-C8H2pm08dioVXhdnsKXzCw84ZsDBIUTW8PHAqix+A/I="
+  "hash": "sha256-zK+3laL9gyooml1KUxwuiX4zbhmmRZrLWNENEiICzb0="
 }
