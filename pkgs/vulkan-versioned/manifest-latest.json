@@ -25,9 +25,9 @@
     "hash": "sha256-tEbqXBuv5wFvODTETRor06Szj1LyCU/PEMgrY4/eEVE="
   },
   "Vulkan-Headers": {
-    "version": "1.4.356",
+    "version": "1.4.372",
     "rev": "v#{version}",
-    "hash": "sha256-+llJlEdzFcmqGBAdKHjYhkwBuH19ZngavmF1TQgejsI="
+    "hash": "sha256-UNo7AX29f10d9tMX+02M5oh2BZzrwrHKGRnmBbVDjf0="
   },
   "Vulkan-Loader": {
     "version": "1.4.356",
