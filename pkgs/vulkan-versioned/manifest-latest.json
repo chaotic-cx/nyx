@@ -30,9 +30,9 @@
     "hash": "sha256-UNo7AX29f10d9tMX+02M5oh2BZzrwrHKGRnmBbVDjf0="
   },
   "Vulkan-Loader": {
-    "version": "1.4.356",
+    "version": "1.4.372",
     "rev": "v#{version}",
-    "hash": "sha256-tITPfUj/ory0Xo+dHccML4JB9aqGn6v91OLCOCoH3N8="
+    "hash": "sha256-6LcCOqiiDPqaByz5eJQxY6co8/9gtLtPh6fnuiL0Jrg="
   },
   "Vulkan-Tools": {
     "version": "1.4.356",
