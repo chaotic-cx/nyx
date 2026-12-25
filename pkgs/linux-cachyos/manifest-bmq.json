@@ -4,13 +4,13 @@
   "_linux": "pkgver from config's PKGBUILD",
   "linux": {
     "version": "7.4.0",
-    "hash": "sha256-t+ktqMBxenjr7zWHpjqyhfe07hOx2BL63NSfgNbOPAQ=",
-    "tagrel": 1
+    "hash": "sha256-7Sp9PnOqWi3LQkfe/1J5ka9pjP5ua4ZQSXxmb7SUc/E=",
+    "tagrel": 3
   },
   "_config": "latest commit from https://github.com/CachyOS/linux-cachyos/commits/master/linux-cachyos",
   "config": {
-    "rev": "22b77e2059d460eaeb9759f32b612a5ba2efc8cd",
-    "hash": "sha256-tcd2C0kQ0v1uJzlFQyedL1QK8J8QoXWewXpe5DnIRQI="
+    "rev": "24673f8b02051128bcaa0fcfcc13f6dbb81edc36",
+    "hash": "sha256-E+RP6z9qfr0dvxYlJWMSg5D9qAouF6Uci5PFllxz3G4="
   },
   "_patches": "latest commit from https://github.com/CachyOS/kernel-patches/commits/master/x.y",
   "patches": {
