@@ -58,7 +58,7 @@
   "Vulkan-ValidationLayers": {
     "version": "nightly",
     "rev": "#{version}",
-    "hash": "sha256-1UsaeSnqoxVmlUQU1Tqt5LDQnZb8/cmfs7GbPWgHIcY=",
+    "hash": "sha256-mbAYxURi9jQmmi4L77QgIr7WgOmlKzxZyjFy31gnHoc=",
     "badTag": "snapshot-2025wk20"
   },
   "volk": {
