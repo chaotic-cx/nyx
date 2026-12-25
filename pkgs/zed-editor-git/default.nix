@@ -10,9 +10,7 @@ gitOverride (current: {
   prev = prev.zed-editor;
 
   newInputs = {
-    rustPackages_1_100 = {
-      rustPlatform = rustPlatform_latest;
-    };
+    rustPlatform = rustPlatform_latest;
   };
 
   manifestPath = "pkgs/zed-editor-git/manifest.json";
