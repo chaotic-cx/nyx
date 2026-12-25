@@ -67,6 +67,32 @@ final.lib.makeScope final.newScope (self: {
     owner = "LunarG";
     repo = "gfxreconstruct";
     fetchSubmodules = true;
+    extraAttrs = _prevAttrs: {
+      # Upstream Find modules clone dependencies with FetchContent, which fails in the offline sandbox.
+      preConfigure =
+        let
+          mkFindModule =
+            name: lib: header:
+            final.writeText "Find${name}.cmake" ''
+              find_path(${name}_INCLUDE_DIR ${header})
+              find_library(${name}_LIBRARY ${lib})
+              include(FindPackageHandleStandardArgs)
+              find_package_handle_standard_args(${name} DEFAULT_MSG ${name}_LIBRARY ${name}_INCLUDE_DIR)
+              if(${name}_FOUND AND NOT TARGET ${name}::${name})
+                add_library(${name}::${name} UNKNOWN IMPORTED)
+                set_target_properties(${name}::${name} PROPERTIES
+                  IMPORTED_LOCATION "''${${name}_LIBRARY}"
+                  INTERFACE_INCLUDE_DIRECTORIES "''${${name}_INCLUDE_DIR}"
+                )
+              endif()
+            '';
+        in
+        ''
+          cp ${mkFindModule "LZ4" "lz4" "lz4.h"} cmake/FindLZ4.cmake
+          cp ${mkFindModule "ZSTD" "zstd" "zstd.h"} cmake/FindZSTD.cmake
+          cp ${mkFindModule "ZLIB" "z" "zlib.h"} cmake/FindZLIB.cmake
+        '';
+    };
   };
 
   glslang = genericOverride {
