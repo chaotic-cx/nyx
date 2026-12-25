@@ -40,9 +40,9 @@
       "hash": "sha256-qnr47+0KwggYoPxCMiFQckI3arqzJJusQVJN3ztLxI0="
     },
     "bootloader": {
-      "file": "systemd-boot-cachyos-signed-262.3_1-1-x86_64.pkg.tar.zst",
-      "hash": "sha256-wGxqrph0uej9h2hjPMWVxVhuuk4eyBoIhDkYUqgc6qQ=",
-      "version": "262.3_1-1"
+      "file": "systemd-boot-cachyos-signed-263_1-1-x86_64.pkg.tar.zst",
+      "hash": "sha256-KBh93vyXQdOQ/HLkceLXDz0mv6l9pv5kT6Kzr1iNZLE=",
+      "version": "263_1-1"
     }
   }
 }
