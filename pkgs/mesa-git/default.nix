@@ -81,7 +81,9 @@ gitOverride (current: {
 
   postOverride = prevAttrs: {
     patches = removeByName "e47f53b945d1e9e1fe1d1ed617835c9d7aa0d470.diff" prevAttrs.patches;
-    # Filter out unsupported vulkan-layers and use current valid choices
+
+    nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ final.rustfmt ];
+
     mesonFlags =
       pipe (prevAttrs.mesonFlags or [ ]) [
         (removeByPrefixes [
@@ -94,10 +96,8 @@ gitOverride (current: {
             [
               # Nixpkgs currently picks "gfxstream" which was dropped
               "gfxstream,"
-              # Panfrost is failing to build with `'swizzle' may be used uninitialized`
-              "panfrost,"
             ]
-            [ "" "" ]
+            [ "" ]
         ))
       ]
       ++ [
@@ -106,15 +106,19 @@ gitOverride (current: {
         # mesa renamed amdgpu-virtio to amd-options
         # valid choices are use-llvm and virtio
         "-Damd-options=virtio"
+        # Panfrost rust stuff is broken
+        "-Dpanfrost-rust=false"
       ];
 
     postUnpack = (prevAttrs.postUnpack or "") + ''
       rm source/subprojects/venus-protocol.wrap
       ln -s ${venus-protocol} source/subprojects/venus-protocol
     '';
+
     postPatch = (prevAttrs.postPatch or "") + ''
       export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$PWD/include -Wno-error=format"
     '';
+
     env = (prevAttrs.env or { }) // {
       MESON_PACKAGE_CACHE_DIR = packageCache;
     };
