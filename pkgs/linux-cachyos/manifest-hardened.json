@@ -2,12 +2,12 @@
   "suffix": "-cachyos",
   "linux": {
     "version": "7.4.0",
-    "hash": "sha256-7Sp9PnOqWi3LQkfe/1J5ka9pjP5ua4ZQSXxmb7SUc/E=",
-    "tagrel": 3
+    "hash": "sha256-0ThiJrGvlXgyuMmBQsGhz2vaTaVxCL+pGU6FO8650uU=",
+    "tagrel": 4
   },
   "config": {
-    "rev": "24673f8b02051128bcaa0fcfcc13f6dbb81edc36",
-    "hash": "sha256-E+RP6z9qfr0dvxYlJWMSg5D9qAouF6Uci5PFllxz3G4="
+    "rev": "c023f701fc068f20cefc6999a256844134ba8639",
+    "hash": "sha256-4Fw6Ctn7OzscdrSJpjEgHRtUhDSNdkJgxlR3XuWlftE="
   },
   "patches": {
     "rev": "54512f714f1a14813933fa7d3974fa47d09783ca",
