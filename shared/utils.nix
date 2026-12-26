@@ -75,6 +75,9 @@ rec {
       inherit src;
     });
 
+  # Help with patches
+  mapWhenPrefix = prefix: applier: builtins.map (x: if lib.strings.hasPrefix prefix x then applier x else x);
+
   # Don't waste user's time.
   markBroken =
     drv:

@@ -9,6 +9,8 @@
 
 let
   inherit (final.stdenv.hostPlatform) is32bit;
+  inherit (final.lib) pipe;
+  inherit (nyxUtils) removeByPrefixes removeByName mapWhenPrefix;
 
   packageCache = final64.callPackage ./package-cache-dir.nix { };
 
@@ -78,19 +80,33 @@ gitOverride (current: {
   '';
 
   postOverride = prevAttrs: {
-    patches = nyxUtils.removeByName "e47f53b945d1e9e1fe1d1ed617835c9d7aa0d470.diff" prevAttrs.patches;
+    patches = removeByName "e47f53b945d1e9e1fe1d1ed617835c9d7aa0d470.diff" prevAttrs.patches;
     # Filter out unsupported vulkan-layers and use current valid choices
     mesonFlags =
-      builtins.filter (
-        flag:
-        builtins.match "-Dvulkan-layers=.*" flag == null
-        && builtins.match "-Damdgpu-virtio=.*" flag == null
-        && builtins.match "-Damd-options=.*" flag == null
-      ) (prevAttrs.mesonFlags or [ ])
-      ++ [ "-Dvulkan-layers=device-select,overlay,screenshot,vram-report-limit" ]
-      # mesa renamed amdgpu-virtio to amd-options
-      # valid choices are use-llvm and virtio
-      ++ [ "-Damd-options=virtio" ];
+      pipe (prevAttrs.mesonFlags or [ ]) [
+        (removeByPrefixes [
+          "-Dvulkan-layers="
+          "-Damdgpu-virtio="
+          "-Damd-options="
+        ])
+        (mapWhenPrefix "-Dvulkan-drivers=" (
+          builtins.replaceStrings
+            [
+              # Nixpkgs currently picks "gfxstream" which was dropped
+              "gfxstream,"
+              # Panfrost is failing to build with `'swizzle' may be used uninitialized`
+              "panfrost,"
+            ]
+            [ "" "" ]
+        ))
+      ]
+      ++ [
+        # drops intel-nullhw
+        "-Dvulkan-layers=device-select,overlay,screenshot,vram-report-limit"
+        # mesa renamed amdgpu-virtio to amd-options
+        # valid choices are use-llvm and virtio
+        "-Damd-options=virtio"
+      ];
 
     postUnpack = (prevAttrs.postUnpack or "") + ''
       rm source/subprojects/venus-protocol.wrap
