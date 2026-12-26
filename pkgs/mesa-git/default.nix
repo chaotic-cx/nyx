@@ -3,6 +3,7 @@
   final64 ? final,
   prev,
   gitOverride,
+  nyxUtils,
   ...
 }:
 
@@ -77,6 +78,7 @@ gitOverride (current: {
   '';
 
   postOverride = prevAttrs: {
+    patches = nyxUtils.removeByName "e47f53b945d1e9e1fe1d1ed617835c9d7aa0d470.diff" prevAttrs.patches;
     # Filter out unsupported vulkan-layers and use current valid choices
     mesonFlags =
       builtins.filter (

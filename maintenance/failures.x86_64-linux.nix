@@ -74,6 +74,4 @@
   "linuxPackages_cachyos-gcc.vmm_clock" = "/nix/store/zz105wzfl86g9qjikfwyqdvqsln9bmnp-vmm_clock-0.2.1";
   "linuxPackages_cachyos-gcc.xone" = "/nix/store/jb2x4sspdfh1yhbp75gwc9173bkv0fji-xone-0.5.8";
   "linuxPackages_cachyos-gcc.yt6801" = "/nix/store/ciilak7pk1i0ja0xic22fibmal94cg46-yt6801-1.0.30-20250430";
-  "mesa32_git" = "/nix/store/zjqcsf021dx4pgkhvs8w33qgbzs49vhv-mesa-80b500";
-  "mesa_git" = "/nix/store/7a86zvqmd0iws71qkvir8k15ipf3ibm7-mesa-80b500";
 }
