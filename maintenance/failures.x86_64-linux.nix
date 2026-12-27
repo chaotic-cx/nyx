@@ -1,5 +1,4 @@
 {
-  "bpftools_full" = "/nix/store/vkg99ryyfkx8srzycg9ikfhicrybrzrf-bpftools-7.4";
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/kp3m5cfikpgz9iihc7309xxc2l4sdl0g-acer-wmi-battery-x86_64-unknown-linux-gnu-7.4.0-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/l1pslc1pffqwg8g6xg3clf82pj2s2iqz-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
   "linuxPackages_cachyos.apfs" = "/nix/store/gcf3vxq93arm0vim9zdz9m68j1b4cavv-apfs-x86_64-unknown-linux-gnu-0.3.22-7.4.0";
