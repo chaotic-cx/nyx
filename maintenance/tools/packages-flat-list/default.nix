@@ -21,6 +21,6 @@ let
 in
 writeText "chaotic-horrendous-flat-packages-cache.nix" ''
   legacyPackages: {
-    ${builtins.concatStringsSep "\n" packagesEvalFlat}
+    ${builtins.concatStringsSep "  " packagesEvalFlat}
   }
 ''
