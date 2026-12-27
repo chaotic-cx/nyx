@@ -72,5 +72,4 @@
   "linuxPackages_cachyos-gcc.vmm_clock" = "/nix/store/4f6wawi8rnn5aafk2ma915gxq1z6rsfp-vmm_clock-0.2.1";
   "linuxPackages_cachyos-gcc.xone" = "/nix/store/8hga06br2w7cjf8m6jvgqxrv7sfhc5pm-xone-0.5.8";
   "linuxPackages_cachyos-gcc.yt6801" = "/nix/store/fjzcdm3rhjijkwhz7607kaschnjqd338-yt6801-1.0.30-20250430";
-  "linux_cachyos-lto-znver4" = "/nix/store/vg7b9yxpvsslhvqzkd99dl8kh19m10x4-linux-x86_64-unknown-linux-gnu-7.4.0";
 }
