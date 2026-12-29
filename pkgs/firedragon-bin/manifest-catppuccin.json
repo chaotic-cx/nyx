@@ -1,21 +1,21 @@
 {
-  "version": "13.15.2",
+  "version": "13.15.3",
   "sources": {
     "aarch64-linux": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.2/firedragon-catppuccin-v13.15.2.linux-arm64.tar.xz",
-      "sha256": "1ip9xjdgxa822jf8ahjm8lj2q70w2v5bvhkc38v0m27gyjivzjpn"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.3/firedragon-catppuccin-v13.15.3.linux-arm64.tar.xz",
+      "sha256": "03ik9c7y56rk8fh8s6l5vi1lv8jxkw89zxgd8vbcdbskklv73jcl"
     },
     "x86_64-linux": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.2/firedragon-catppuccin-v13.15.2.linux-x64.tar.xz",
-      "sha256": "15gpif6hijpib82q179l5n5rray55lbzxl420phxbvqv2ra14z24"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.3/firedragon-catppuccin-v13.15.3.linux-x64.tar.xz",
+      "sha256": "14napzfk60ims15hklnaji2pzaksybpwz2hgn2b9gfi9s18nkhw4"
     },
     "aarch64-darwin": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.2/firedragon-catppuccin-v13.15.2.darwin-arm64.dmg",
-      "sha256": "0jd5nh0c3g2frg5g2skghh9yjq9hh7aj0wp1pwj4wwiv5q7i563l"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.3/firedragon-catppuccin-v13.15.3.darwin-arm64.dmg",
+      "sha256": "14fgjhsx8bl503ygapd0vxf6859wj5xbv7f3xkvwqbfif4k73q89"
     },
     "x86_64-darwin": {
-      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.2/firedragon-catppuccin-v13.15.2.darwin-x64.dmg",
-      "sha256": "0q5h36bzi3y7bcadybr35k670xig0kp5z6yczadzjq6v2mfw7cxj"
+      "url": "https://gitlab.com/api/v4/projects/75420733/packages/generic/firedragon/13.15.3/firedragon-catppuccin-v13.15.3.darwin-x64.dmg",
+      "sha256": "1flnha53bp89ay99pnkmisybpry6ix4brzk62ig55jbnn39d4v4i"
     }
   }
 }
