@@ -25,7 +25,7 @@
     },
     "nvidia-580xx": {
       "file": "linux-cachyos-eac-nvidia-580xx-7.3.9-1-x86_64.pkg.tar.zst",
-      "hash": "sha256-LUOVBOes84/dMVHwipgtnEHTLNBFNvhDLdeGI1twJss="
+      "hash": "sha256-PSAsNw93K7oSFJo4hmb2XCBPQO/aizK2YDEU0gM7fTs="
     },
     "r8125": {
       "file": "linux-cachyos-eac-r8125-7.3.9-1-x86_64.pkg.tar.zst",
