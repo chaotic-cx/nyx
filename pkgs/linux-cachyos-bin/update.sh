@@ -80,10 +80,15 @@ else
 fi
 
 fetch_package() {
-  local file
+  local file url
   file=$(jq -r --arg key "$1" '.[$key].file' "$work/packages.json")
-  curl -fsL "$archive/$file" -o "$work/$1" ||
-    curl -fsSL "$repo/$file" -o "$work/$1"
+  for url in "$archive/$file" "$repo/$file"; do
+    if curl -fsSL "$url" -o "$work/$1" && zstd --test --quiet "$work/$1"; then
+      return 0
+    fi
+  done
+  echo "Could not fetch $file from $archive or $repo" >&2
+  return 1
 }
 
 module_version() {

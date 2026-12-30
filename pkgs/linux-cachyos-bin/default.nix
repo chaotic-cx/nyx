@@ -1,7 +1,8 @@
 {
   lib,
   stdenvNoCC,
-  fetchurl,
+  cacert,
+  curl,
   runCommand,
   linuxPackages,
   nvidia_cachyos,
@@ -27,17 +28,38 @@ let
     persistencedSha256 = nixpkgsLegacy580.persistenced.src.outputHash;
   };
 
+  archive = "https://archive.cachyos.org/archive/cachyos";
   repo = "https://mirror.cachyos.org/repo/x86_64/cachyos";
-  sources = lib.mapAttrs (
-    _packageName: pin:
-    fetchurl {
-      urls = [
-        "https://archive.cachyos.org/archive/cachyos/${pin.file}"
-        "${repo}/${pin.file}"
+  # Both hosts answer missing files with HTTP 200 and an HTML notice. fetchurl
+  # accepts that response and fails on the hash check instead of trying the
+  # next URL, so validate the zstd frame before accepting the download.
+  fetchPackage =
+    pin:
+    stdenvNoCC.mkDerivation {
+      name = pin.file;
+      outputHash = pin.hash;
+      outputHashMode = "flat";
+      nativeBuildInputs = [
+        cacert
+        curl
+        zstd
       ];
-      inherit (pin) hash;
-    }
-  ) manifest.packages;
+      buildCommand = ''
+        for url in ${
+          lib.escapeShellArgs [
+            "${archive}/${pin.file}"
+            "${repo}/${pin.file}"
+          ]
+        }; do
+          if curl -fsSL "$url" -o "$out" && zstd --test --quiet "$out"; then
+            exit 0
+          fi
+        done
+        echo "Could not fetch ${pin.file} from ${archive} or ${repo}" >&2
+        exit 1
+      '';
+    };
+  sources = lib.mapAttrs (_packageName: fetchPackage) manifest.packages;
 
   platforms = [ "x86_64-linux" ];
 
