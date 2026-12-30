@@ -10,7 +10,7 @@
   "linuxPackages_cachyos.corefreq" = "/nix/store/i7hwc9nbqbpga5dhqrzfqx665chcs3mb-corefreq-x86_64-unknown-linux-gnu-2.1.2";
   "linuxPackages_cachyos.dddvb" = "/nix/store/ylxdm6x597di7qg7l2r330q02sl3k02z-dddvb-x86_64-unknown-linux-gnu-0.9.42";
   "linuxPackages_cachyos.dpdk" = "/nix/store/0xpyia8rv6mqly0f7ivymrwm7s16n0ph-dpdk-x86_64-unknown-linux-gnu-26.07";
-  "linuxPackages_cachyos.ecapture" = "/nix/store/fc3kbgngknpzv39pbav1qxvdlz82cjvm-ecapture-x86_64-unknown-linux-gnu-1.5.2";
+  "linuxPackages_cachyos.ecapture" = "/nix/store/rjn7rrw3633189szvknsy6jc82p15hrf-ecapture-x86_64-unknown-linux-gnu-1.5.2";
   "linuxPackages_cachyos.efa" = "/nix/store/adc15kk1n4szvfpm8bynpx5k1frcj16r-efa-3.4.1-7.4.0-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.ena" = "/nix/store/zcndrjwmzk6px3hrh5rb731xc7hrm6ad-ena-2.18.0-7.4.0-x86_64-unknown-linux-gnu";
   "linuxPackages_cachyos.ethercat" = "/nix/store/qlg37kvbpyfgy3jp89s0wxgs7l3wwxpm-ethercat-x86_64-unknown-linux-gnu-7.4.0-1.6.13";
