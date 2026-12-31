@@ -1,4 +1,6 @@
 {
+  "firefox-unwrapped_nightly" = "/nix/store/avna080fxs557mzagsras0jh7bl4f3n6-firefox-nightly-unwrapped-164.0a1-20261229222836-8afc9fc";
+  "firefox_nightly" = "/nix/store/8sphgcwi3kr9mas6z88l12xry7v157sn-firefox-nightly-164.0a1-20261229222836-8afc9fc";
   "linuxPackages_cachyos.acer-wmi-battery" = "/nix/store/hc32ykmqaq7zinqwb47p7bd381jqcz7p-acer-wmi-battery-x86_64-unknown-linux-gnu-7.4.0-0.1.0-unstable-2025-04-24";
   "linuxPackages_cachyos.amdgpu-i2c" = "/nix/store/5nd071gy0z0x62vrmxnaqw2r9371p0zd-amdgpu-i2c-x86_64-unknown-linux-gnu-0-unstable-2024-12-16";
   "linuxPackages_cachyos.apfs" = "/nix/store/nsczng0yy1539wdyzxpjpgqyrljz60m2-apfs-x86_64-unknown-linux-gnu-0.3.22-7.4.0";
@@ -47,7 +49,6 @@
   "linuxPackages_cachyos.vmm_clock" = "/nix/store/4h1kpx40sbg62dpz82vd8ic54380ni6h-vmm_clock-x86_64-unknown-linux-gnu-0.2.1";
   "linuxPackages_cachyos.vmware" = "/nix/store/w5dbhq6ii5fs3gp1xvwlqmkw68dlw79i-vmware-modules-x86_64-unknown-linux-gnu-workstation-25h2-20251015-7.4.0";
   "linuxPackages_cachyos.x86_energy_perf_policy" = "/nix/store/5bzznq3k967jgcn1xsbmj2lfx65cga6a-x86_energy_perf_policy-x86_64-unknown-linux-gnu-7.4";
-  "linuxPackages_cachyos.xone" = "/nix/store/438kzpdqangac4zzp6p6g7c490q6r418-xone-x86_64-unknown-linux-gnu-0.5.8";
   "linuxPackages_cachyos.yt6801" = "/nix/store/kz63g5ry7ii2crw9jhif4ja37clvzxfr-yt6801-x86_64-unknown-linux-gnu-1.0.30-20250430";
   "linuxPackages_cachyos.zenpower" = "/nix/store/l0iji05vcw7ax2w0fyw9146qd8sc3077-zenpower5-x86_64-unknown-linux-gnu-0.5.0-unstable-2026-01-07";
   "linuxPackages_cachyos-gcc.acer-wmi-battery" = "/nix/store/sdjgl6yqspsla1r0rfg6ck2h7a0ski58-acer-wmi-battery-7.4.0-0.1.0-unstable-2025-04-24";
@@ -70,6 +71,5 @@
   "linuxPackages_cachyos-gcc.tsme-test" = "/nix/store/7r6rnyb942imfq2j2x9i2z14y76wnc95-tsme-test-7.4.0-unstable-2026-02-09";
   "linuxPackages_cachyos-gcc.virtualboxGuestAdditions" = "/nix/store/fzs9gz1wacnr029zdfsa1hwdz8cjlvpc-VirtualBox-GuestAdditions-7.2.24-7.4.0";
   "linuxPackages_cachyos-gcc.vmm_clock" = "/nix/store/4f6wawi8rnn5aafk2ma915gxq1z6rsfp-vmm_clock-0.2.1";
-  "linuxPackages_cachyos-gcc.xone" = "/nix/store/8hga06br2w7cjf8m6jvgqxrv7sfhc5pm-xone-0.5.8";
   "linuxPackages_cachyos-gcc.yt6801" = "/nix/store/fjzcdm3rhjijkwhz7607kaschnjqd338-yt6801-1.0.30-20250430";
 }
