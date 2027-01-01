@@ -24,7 +24,7 @@
       <li><a href="#binary-cache-notes">Binary Cache notes</a></li>
       <li><a href="#flakehub-notes">FlakeHub notes</a></li>
       <li>
-        <a href="#cachyos-notes">CachyOS notes</a>
+        <a href="#cachyos-notes">CachyOS notes</a><br/>
         <ul>
           <li><a href="#signed-cachyos-eac-kernel">Signed CachyOS EAC kernel</a></li>
         </ul>
@@ -251,6 +251,13 @@ We do this automatically, so we can gracefully update the cache's address and ke
 
 <p>You may install the CachyOS kernel directly using the default modules and overlays with <code>pkgs.linuxPackages_cachyos</code>. Alternatively, use <code>chaotic.legacyPackages.x86_64-linux.linuxPackages_cachyos</code> if you would like to use the package directly without using modules and overlay.</p>
 
+<p>Not all the variants have kernel modules pre-compiled. We would love to, but don't have enough resources.</p>
+
+<p>CachyOS upstream doesn't support aarch64, due to the parity goal, we ignore it too.</p>
+
+<p>One can validate the kconfig parity with <code>pkgs/linux-cachyos/conformance-test.sh</code>, you'll need to tweak the envvars. Please, open an issue if drifted.</p>
+
+
 <h4 id="signed-cachyos-eac-kernel">Signed CachyOS EAC kernel</h4>
 
 <p>On x86_64 NixOS with the Nyx overlay, select the upstream signed kernel with:</p>
@@ -323,12 +330,6 @@ specialisation.eac.configuration = { pkgs, ... }: {
   '';
 }
 </code></pre>
-
-<p>Not all the variants have kernel modules pre-compiled. We would love to, but don't have enough resources.</p>
-
-<p>CachyOS upstream doesn't support aarch64, due to the parity goal, we ignore it too.</p>
-
-<p>One can validate the kconfig parity with <code>pkgs/linux-cachyos/conformance-test.sh</code>, you'll need to tweak the envvars. Please, open an issue if drifted.</p>
 
 <h4>CachyOS x86-64 microarchitecture optimisations</h4>
 
