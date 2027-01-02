@@ -70,4 +70,5 @@
   "linuxPackages_cachyos-gcc.virtualboxGuestAdditions" = "/nix/store/fzs9gz1wacnr029zdfsa1hwdz8cjlvpc-VirtualBox-GuestAdditions-7.2.24-7.4.0";
   "linuxPackages_cachyos-gcc.vmm_clock" = "/nix/store/4f6wawi8rnn5aafk2ma915gxq1z6rsfp-vmm_clock-0.2.1";
   "linuxPackages_cachyos-gcc.yt6801" = "/nix/store/fjzcdm3rhjijkwhz7607kaschnjqd338-yt6801-1.0.30-20250430";
+  "vulkanPackages_latest.vulkan-tools" = "/nix/store/nq707qjcvplvm4fmlqn6fqjhav4qk5gk-vulkan-tools-1.4.372";
 }
