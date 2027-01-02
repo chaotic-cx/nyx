@@ -189,7 +189,7 @@ final.lib.makeScope final.newScope (self: {
 
   vulkan-tools = genericOverride {
     origin = prev.vulkan-tools;
-    extraInput = { inherit (self) vulkan-headers vulkan-loader vulkan-volk; };
+    extraInput = { inherit (self) vulkan-headers vulkan-loader; };
     owner = "KhronosGroup";
     repo = "Vulkan-Tools";
     extraAttrs = prevAttrs: {
