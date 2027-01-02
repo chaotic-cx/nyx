@@ -257,7 +257,6 @@ We do this automatically, so we can gracefully update the cache's address and ke
 
 <p>One can validate the kconfig parity with <code>pkgs/linux-cachyos/conformance-test.sh</code>, you'll need to tweak the envvars. Please, open an issue if drifted.</p>
 
-
 <h4 id="signed-cachyos-eac-kernel">Signed CachyOS EAC kernel</h4>
 
 <p>On x86_64 NixOS with the Nyx overlay, select the upstream signed kernel with:</p>
